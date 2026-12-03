@@ -28,6 +28,17 @@
         </div>
     </div>
 
+    <p class="muted">
+        @if ($recettes->isEmpty())
+            {{ __("Cette matière n'est dans aucune recette : seules les sorties notées ici la retirent du stock.") }}
+        @else
+            {{ __('Utilisée dans les recettes (pour 1 pièce) :') }}
+            @foreach ($recettes as $r)
+                <a href="{{ route('produits.edit', $r->produit_id) }}">{{ $r->produit->nom }}</a> ({{ qte($r->quantite) }} {{ $matiere->unite }}){{ $loop->last ? '.' : ',' }}
+            @endforeach
+        @endif
+    </p>
+
     <div class="grille g-2 mt" style="align-items: start;">
         <div class="card">
             <h2>{{ __('Entrée ou sortie') }}</h2>

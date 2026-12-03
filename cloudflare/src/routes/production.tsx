@@ -4,7 +4,8 @@ import { Hono } from 'hono';
 import type { Context } from 'hono';
 import type { Env } from '../types';
 import { old, rediriger, refuser, valider, type Saisie } from '../lib/formulaire';
-import { ajouterJours, aujourdhui, format, maintenant, mru } from '../lib/format';
+import { ajouterJours, arrondi3, aujourdhui, format, maintenant, mru, qte } from '../lib/format';
+import { mouvementStock } from '../lib/modeles';
 import { page } from '../views/layout';
 
 const app = new Hono<Env>();
@@ -244,7 +245,8 @@ app.get('/production', async (c) => {
                         </table>
                         <div class="inline mt" style="justify-content: space-between; flex-wrap: wrap;">
                             <span class="muted" style="font-size: .9rem;">
-                                {t("Laissez une ligne vide si le produit n'a pas été fabriqué. L'écart s'affiche une fois les invendus saisis.")}
+                                {t("Laissez une ligne vide si le produit n'a pas été fabriqué. L'écart s'affiche une fois les invendus saisis.")}{' '}
+                                {t('Les matières des recettes sont retirées du stock selon la quantité produite.')}
                             </span>
                             <button class="btn">{t('Enregistrer')}</button>
                         </div>
@@ -300,6 +302,9 @@ app.post('/production', async (c) => {
     const lignes: Record<string, Record<string, string | null>> =
         saisie.lignes && typeof saisie.lignes === 'object' ? saisie.lignes : {};
     const ids = Object.keys(lignes).filter((k) => /^\d+$/.test(k)).map(Number);
+    // Lignes traitées, pour retirer ensuite les matières des recettes (quantite 0 = ligne supprimée)
+    const traitees: { produitId: number; nom: string; quantite: number; productionId: number | null }[] = [];
+    let message = t('Production du :date enregistrée.', { date: format(date, 'd/m/Y') });
 
     if (ids.length) {
         const marques = ids.map(() => '?').join(', ');
@@ -326,9 +331,14 @@ app.post('/production', async (c) => {
 
             // Ligne vide : rien à garder
             if (CHAMPS.every((champ) => valeurs[champ] === null)) {
-                if (existante) ecritures.push(db.prepare('DELETE FROM productions WHERE id = ?').bind(existante.id));
+                if (existante) {
+                    ecritures.push(db.prepare('DELETE FROM productions WHERE id = ?').bind(existante.id));
+                    // les matières retirées pour cette ligne reviennent dans le stock
+                    traitees.push({ produitId: produit.id, nom: produit.nom, quantite: 0, productionId: existante.id });
+                }
                 continue;
             }
+            traitees.push({ produitId: produit.id, nom: produit.nom, quantite: valeurs.quantite_produite ?? 0, productionId: existante?.id ?? null });
 
             if (existante) {
                 // le prix est figé à la première saisie de la journée
@@ -371,9 +381,99 @@ app.post('/production', async (c) => {
             }
         }
         if (ecritures.length) await db.batch(ecritures);
+
+        const utilise = await utiliserMatieres(c, date, traitees);
+        const matIds = [...utilise.keys()];
+        if (matIds.length) {
+            // Résumé du stock utilisé, et alerte si une matière passe sous 0
+            const { results: mats } = await db
+                .prepare(`SELECT id, nom, unite, stock FROM matieres WHERE id IN (${matIds.map(() => '?').join(', ')}) ORDER BY nom`)
+                .bind(...matIds)
+                .all<{ id: number; nom: string; unite: string; stock: number }>();
+            message +=
+                ' ' +
+                t('Stock : :liste.', {
+                    liste: mats
+                        .map((m) => {
+                            const v = utilise.get(m.id)!;
+                            return `${m.nom} ${v > 0 ? '+' : ''}${qte(v, c.var.locale)} ${m.unite}`;
+                        })
+                        .join(', '),
+                });
+            const negatifs = mats.filter((m) => m.stock < 0);
+            if (negatifs.length) {
+                c.var.session.flash(
+                    'erreur',
+                    t("Stock négatif pour :noms : un achat n'a peut-être pas été noté. Faites un inventaire dans Stock.", {
+                        noms: negatifs.map((m) => m.nom).join(', '),
+                    }),
+                );
+            }
+        }
     }
 
-    return rediriger(c, `/production?date=${date}`, t('Production du :date enregistrée.', { date: format(date, 'd/m/Y') }));
+    return rediriger(c, `/production?date=${date}`, message);
 });
+
+/**
+ * Retire du stock les matières des recettes pour la quantité produite.
+ * Si une ligne est modifiée (ou la recette), seule la différence est ajoutée ou retirée :
+ * le total retiré pour une ligne vaut toujours « quantité produite × recette ».
+ * Renvoie la variation totale du stock, par matière.
+ */
+async function utiliserMatieres(
+    c: Context<Env>,
+    date: string,
+    traitees: { produitId: number; nom: string; quantite: number; productionId: number | null }[],
+): Promise<Map<number, number>> {
+    const db = c.env.DB;
+    const utilise = new Map<number, number>();
+    if (!traitees.length) return utilise;
+
+    // Identifiants des lignes qui viennent d'être créées
+    const produitIds = traitees.map((l) => l.produitId);
+    const marques = produitIds.map(() => '?').join(', ');
+    const { results: lignesDuJour } = await db
+        .prepare(`SELECT id, produit_id FROM productions WHERE date = ? AND produit_id IN (${marques})`)
+        .bind(date, ...produitIds)
+        .all<{ id: number; produit_id: number }>();
+    for (const l of traitees) l.productionId ??= lignesDuJour.find((p) => p.produit_id === l.produitId)?.id ?? null;
+    const lignes = traitees.filter((l): l is typeof l & { productionId: number } => l.productionId !== null);
+    if (!lignes.length) return utilise;
+
+    const prodIds = lignes.map((l) => l.productionId);
+    const [recettes, deja] = await db.batch([
+        db.prepare(`SELECT produit_id, matiere_id, quantite FROM recettes WHERE produit_id IN (${marques})`).bind(...produitIds),
+        db
+            .prepare(
+                `SELECT production_id, matiere_id, SUM(quantite) AS total FROM mouvements_stock
+                 WHERE type = 'production' AND production_id IN (${prodIds.map(() => '?').join(', ')})
+                 GROUP BY production_id, matiere_id`,
+            )
+            .bind(...prodIds),
+    ]);
+    const recetteRows = recettes.results as { produit_id: number; matiere_id: number; quantite: number }[];
+    const dejaRows = deja.results as { production_id: number; matiere_id: number; total: number }[];
+
+    for (const l of lignes) {
+        const voulu = new Map(recetteRows.filter((r) => r.produit_id === l.produitId).map((r) => [r.matiere_id, -l.quantite * r.quantite]));
+        const retire = new Map(dejaRows.filter((r) => r.production_id === l.productionId).map((r) => [r.matiere_id, Number(r.total)]));
+        // les notes du stock restent en français, comme celles des achats
+        const note = `Production du ${format(date, 'd/m/Y')} : ${l.quantite} × ${l.nom}`;
+        for (const matiereId of new Set([...voulu.keys(), ...retire.keys()])) {
+            const variation = arrondi3((voulu.get(matiereId) ?? 0) - (retire.get(matiereId) ?? 0));
+            if (Math.abs(variation) < 0.0005) continue;
+            try {
+                await mouvementStock(c, matiereId, 'production', variation, c.var.user!.id, note, l.productionId);
+            } catch (e) {
+                if (e instanceof Error && e.message === 'Matière introuvable') continue; // supprimée entre-temps
+                throw e;
+            }
+            utilise.set(matiereId, arrondi3((utilise.get(matiereId) ?? 0) + variation));
+        }
+    }
+    for (const [id, v] of utilise) if (Math.abs(v) < 0.0005) utilise.delete(id);
+    return utilise;
+}
 
 export default app;

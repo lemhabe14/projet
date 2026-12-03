@@ -422,5 +422,21 @@
     "← Retour": "→ رجوع",
     "← Retour au stock": "→ العودة إلى المخزون",
     "← Retour aux commandes": "→ العودة إلى الطلبيات",
-    "Menu": "القائمة"
+    "Menu": "القائمة",
+    "Recette": "الوصفة",
+    "Recette (pour 1 pièce)": "الوصفة (لقطعة واحدة)",
+    "Les matières du stock utilisées pour fabriquer 1 pièce. Quand vous enregistrez la production, ces quantités sont retirées du stock.": "المواد من المخزون المستعملة لصنع قطعة واحدة. عند تسجيل الإنتاج، تُخصم هذه الكميات من المخزون.",
+    "Aucune matière dans le stock. :lien.": "لا توجد مواد في المخزون. :lien.",
+    "Ajouter une matière": "إضافة مادة",
+    "— Matière —": "— المادة —",
+    "Quantité pour 1 pièce": "الكمية لقطعة واحدة",
+    "Retirer": "حذف",
+    ":nombre matière(s)": ":nombre مادة",
+    "Cette matière n'est dans aucune recette : seules les sorties notées ici la retirent du stock.": "هذه المادة ليست في أي وصفة: لا تُخصم من المخزون إلا بالإخراجات المسجلة هنا.",
+    "Utilisée dans les recettes (pour 1 pièce) :": "مستعملة في الوصفات (لقطعة واحدة):",
+    "Les matières des recettes sont retirées du stock selon la quantité produite.": "تُخصم مواد الوصفات من المخزون حسب الكمية المنتجة.",
+    "Stock : :liste.": "المخزون: :liste.",
+    "Stock négatif pour :noms : un achat n'a peut-être pas été noté. Faites un inventaire dans Stock.": "مخزون سالب لـ :noms: ربما لم تُسجَّل عملية شراء. قم بجرد في صفحة المخزون.",
+    "Une matière est en double dans la recette.": "مادة مكررة في الوصفة.",
+    "Indiquez la quantité de chaque matière de la recette.": "حدد كمية كل مادة في الوصفة."
 }

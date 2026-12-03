@@ -116,14 +116,27 @@ CREATE TABLE IF NOT EXISTS mouvements_stock (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     matiere_id INTEGER NOT NULL REFERENCES matieres(id) ON DELETE CASCADE,
     user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
-    type TEXT NOT NULL,                  -- entree, sortie, inventaire
+    type TEXT NOT NULL,                  -- entree, sortie, inventaire, production
     quantite REAL NOT NULL,              -- variation : + pour une entrée, − pour une sortie
     stock_apres REAL NOT NULL,
     note TEXT,
+    production_id INTEGER,               -- ligne de production qui a utilisé la matière
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS mouvements_stock_matiere ON mouvements_stock(matiere_id, created_at);
+CREATE INDEX IF NOT EXISTS mouvements_stock_production ON mouvements_stock(production_id);
+
+-- Recette d'un produit : les matières nécessaires pour fabriquer 1 pièce
+CREATE TABLE IF NOT EXISTS recettes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    produit_id INTEGER NOT NULL REFERENCES produits(id) ON DELETE CASCADE,
+    matiere_id INTEGER NOT NULL REFERENCES matieres(id) ON DELETE CASCADE,
+    quantite REAL NOT NULL,              -- dans l'unité de la matière (kg, L…)
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (produit_id, matiere_id)
+);
 
 CREATE TABLE IF NOT EXISTS fournisseurs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

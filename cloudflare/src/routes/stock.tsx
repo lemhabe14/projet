@@ -4,7 +4,7 @@ import { Hono, type Context } from 'hono';
 import type { Env } from '../types';
 import { lireFormulaire, old, rediriger, refuser, retour, valider, type Saisie } from '../lib/formulaire';
 import { arrondi3, format, maintenant, qte } from '../lib/format';
-import { ErreurValidation, TYPES_MOUVEMENT, UNITES, etatMatiere, libelleType, mouvementStock, type Matiere } from '../lib/modeles';
+import { ErreurValidation, UNITES, etatMatiere, libelleType, mouvementStock, type Matiere } from '../lib/modeles';
 import { Erreur, Methode, js, page } from '../views/layout';
 
 const app = new Hono<Env>();
@@ -291,6 +291,14 @@ app.get('/stock/:id{[0-9]+}', async (c) => {
     )
         .bind(matiere.id)
         .all<Mouvement>();
+    // Produits qui utilisent cette matière
+    const { results: recettes } = await c.env.DB.prepare(
+        `SELECT r.produit_id, r.quantite, p.nom AS produit_nom
+         FROM recettes r JOIN produits p ON p.id = r.produit_id
+         WHERE r.matiere_id = ? ORDER BY p.nom`,
+    )
+        .bind(matiere.id)
+        .all<{ produit_id: number; quantite: number; produit_nom: string }>();
 
     return page(
         c,
@@ -328,6 +336,22 @@ app.get('/stock/:id{[0-9]+}', async (c) => {
                     </div>
                 </div>
             </div>
+
+            <p class="muted">
+                {recettes.length === 0 ? (
+                    t("Cette matière n'est dans aucune recette : seules les sorties notées ici la retirent du stock.")
+                ) : (
+                    <>
+                        {t('Utilisée dans les recettes (pour 1 pièce) :')}{' '}
+                        {recettes.map((r, i) => (
+                            <>
+                                <a href={`/produits/${r.produit_id}/edit`}>{r.produit_nom}</a> ({qte(r.quantite, locale)} {matiere.unite})
+                                {i === recettes.length - 1 ? '.' : ', '}
+                            </>
+                        ))}
+                    </>
+                )}
+            </p>
 
             <div class="grille g-2 mt" style="align-items: start;">
                 <div class="card">
@@ -441,6 +465,7 @@ app.delete('/stock/:id{[0-9]+}', async (c) => {
     // Comme les clés étrangères : l'historique part avec la matière, les lignes d'achat gardent leur désignation
     await db.batch([
         db.prepare('DELETE FROM mouvements_stock WHERE matiere_id = ?').bind(matiere.id),
+        db.prepare('DELETE FROM recettes WHERE matiere_id = ?').bind(matiere.id),
         db.prepare('UPDATE achat_lignes SET matiere_id = NULL WHERE matiere_id = ?').bind(matiere.id),
         db.prepare('DELETE FROM matieres WHERE id = ?').bind(matiere.id),
     ]);
@@ -458,7 +483,7 @@ app.post('/stock/:id{[0-9]+}/mouvements', async (c) => {
     const saisie = await lireFormulaire(c);
     const inventaire = saisie.type === 'inventaire';
     const v = await valider(c, saisie, {
-        type: 'required|in:' + Object.keys(TYPES_MOUVEMENT).join(','),
+        type: 'required|in:entree,sortie,inventaire', // « production » : seulement depuis la page Production
         quantite: ['required', 'numeric', 'max:9999999', inventaire ? 'min:0' : 'gt:0'],
         note: 'nullable|string|max:255',
     });

@@ -109,7 +109,8 @@
                     </tbody>
                 </table>
                 <div class="inline mt" style="justify-content: space-between; flex-wrap: wrap;">
-                    <span class="muted" style="font-size: .9rem;">{{ __("Laissez une ligne vide si le produit n'a pas été fabriqué. L'écart s'affiche une fois les invendus saisis.") }}</span>
+                    <span class="muted" style="font-size: .9rem;">{{ __("Laissez une ligne vide si le produit n'a pas été fabriqué. L'écart s'affiche une fois les invendus saisis.") }}
+                        {{ __('Les matières des recettes sont retirées du stock selon la quantité produite.') }}</span>
                     <button class="btn">{{ __('Enregistrer') }}</button>
                 </div>
             </form>

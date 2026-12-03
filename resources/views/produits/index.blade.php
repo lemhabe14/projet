@@ -28,7 +28,7 @@
         @else
             <table>
                 <thead>
-                    <tr><th>{{ __('Nom') }}</th><th>{{ __('Catégorie') }}</th><th class="right">{{ __('Prix') }}</th><th>{{ __('État') }}</th><th></th></tr>
+                    <tr><th>{{ __('Nom') }}</th><th>{{ __('Catégorie') }}</th><th class="right">{{ __('Prix') }}</th><th>{{ __('Recette') }}</th><th>{{ __('État') }}</th><th></th></tr>
                 </thead>
                 <tbody>
                     @foreach ($produits as $produit)
@@ -36,6 +36,7 @@
                             <td><strong>{{ $produit->nom }}</strong></td>
                             <td class="muted">{{ $produit->categorie?->nom ?? '—' }}</td>
                             <td class="right nowrap">{{ mru($produit->prix) }}</td>
+                            <td class="muted">{{ $produit->recette_count ? __(':nombre matière(s)', ['nombre' => $produit->recette_count]) : '—' }}</td>
                             <td>
                                 @if ($produit->actif)
                                     <span class="badge ok">{{ __('Actif') }}</span>

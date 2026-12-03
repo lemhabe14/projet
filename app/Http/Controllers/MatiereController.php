@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Matiere;
-use App\Models\MouvementStock;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -46,6 +45,7 @@ class MatiereController extends Controller
         return view('stock.show', [
             'matiere' => $matiere,
             'mouvements' => $matiere->mouvements()->with('user:id,name')->limit(100)->get(),
+            'recettes' => $matiere->recettes()->with('produit:id,nom')->get()->sortBy('produit.nom'),
         ]);
     }
 
@@ -74,7 +74,7 @@ class MatiereController extends Controller
     public function mouvement(Request $request, Matiere $matiere): RedirectResponse
     {
         $data = $request->validate([
-            'type' => ['required', Rule::in(array_keys(MouvementStock::TYPES))],
+            'type' => ['required', Rule::in(['entree', 'sortie', 'inventaire'])], // « production » : seulement depuis la page Production
             'quantite' => ['required', 'numeric', 'max:9999999', $request->input('type') === 'inventaire' ? 'min:0' : 'gt:0'],
             'note' => ['nullable', 'string', 'max:255'],
         ], [

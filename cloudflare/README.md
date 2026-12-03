@@ -67,6 +67,16 @@ npx wrangler d1 execute boulangerie --remote --file=admin.sql
 
 La même commande crée un autre compte si l'e-mail est différent (tous les comptes ont accès à tout, il n'y a pas de rôles). Supprimez ensuite `admin.sql` (il n'est pas envoyé sur GitHub).
 
+## Recettes : produits et stock reliés
+
+Dans **Produits → Modifier**, la partie « Recette (pour 1 pièce) » indique les matières du stock utilisées pour fabriquer une pièce (exemple : Baguette = 0,25 kg de farine + 0,005 kg de sel). Quand la production du jour est enregistrée, ces quantités sont retirées du stock (mouvement « Production » dans l'historique de la matière). Corriger ou vider une ligne de production remet la différence dans le stock.
+
+Une base créée **avant** les recettes doit être mise à jour une seule fois :
+
+```powershell
+npx wrangler d1 execute boulangerie --remote --file=migrations/2026-12-04-recettes.sql
+```
+
 ## Voir les visites
 
 Chaque visite est comptée dans la table `visits` de D1 : une ligne par visiteur et par jour, avec l'appareil (Téléphone, Tablette, Ordinateur), le système (Android, iPhone, Windows…), le navigateur, le pays, le nombre d'écrans ouverts et si la personne s'est connectée.

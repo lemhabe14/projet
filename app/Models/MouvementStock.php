@@ -11,11 +11,12 @@ class MouvementStock extends Model
         'entree' => 'Entrée',
         'sortie' => 'Sortie',
         'inventaire' => 'Inventaire',
+        'production' => 'Production',
     ];
 
     protected $table = 'mouvements_stock';
 
-    protected $fillable = ['user_id', 'type', 'quantite', 'stock_apres', 'note'];
+    protected $fillable = ['user_id', 'type', 'quantite', 'stock_apres', 'note', 'production_id'];
 
     protected function casts(): array
     {
