@@ -6,6 +6,7 @@ use App\Http\Controllers\CaisseController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\CommandeController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DepenseController;
 use App\Http\Controllers\FournisseurController;
 use App\Http\Controllers\MatiereController;
 use App\Http\Controllers\ProductionController;
@@ -49,6 +50,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('achats', AchatController::class)->only(['index', 'create', 'store', 'show', 'destroy']);
     Route::post('/achats/{achat}/paiements', [AchatController::class, 'payer'])->name('achats.payer');
     Route::resource('fournisseurs', FournisseurController::class)->only(['index', 'store', 'edit', 'update', 'destroy']);
+
+    // Dépenses
+    Route::resource('depenses', DepenseController::class)->only(['index', 'store', 'destroy']);
 
     // Catalogue
     Route::resource('produits', ProduitController::class)->except('show');

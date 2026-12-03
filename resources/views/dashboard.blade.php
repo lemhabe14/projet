@@ -84,6 +84,47 @@
     </div>
 
     <div class="grille g-2 mt">
+        {{-- Bénéfice simple du mois --}}
+        <div class="card">
+            <h2>Bénéfice simple de {{ $mois }}</h2>
+            <table>
+                <tbody>
+                    <tr><td>Ventes</td><td class="right nowrap">{{ mru($caMois) }}</td></tr>
+                    <tr><td>− Achats <span class="muted">({{ $nbAchatsMois }}) · <a href="{{ route('achats.index') }}">voir</a></span></td><td class="right nowrap">− {{ mru($achatsMois) }}</td></tr>
+                    <tr><td>− Dépenses <span class="muted">· <a href="{{ route('depenses.index') }}">voir</a></span></td><td class="right nowrap">− {{ mru($depensesMois) }}</td></tr>
+                    <tr style="border-top: 2px solid var(--texte);">
+                        <td><strong>{{ $benefice >= 0 ? 'Bénéfice' : 'Perte' }}</strong></td>
+                        <td class="right nowrap" style="font-size: 1.3rem; color: {{ $benefice >= 0 ? 'var(--vert)' : 'var(--rouge)' }};">
+                            <strong>{{ $benefice >= 0 ? '▲' : '▼ −' }} {{ mru(abs($benefice)) }}</strong>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="muted" style="font-size: .85rem; margin-bottom: 0;">Calcul simple : ventes encaissées moins achats et dépenses du mois (même non payés).</p>
+        </div>
+
+        {{-- Dettes fournisseurs --}}
+        <div class="card">
+            <h2>À payer aux fournisseurs : {{ mru($totalDettes) }}</h2>
+            @if ($dettes->isEmpty())
+                <p class="muted">Aucune dette : tous les achats sont payés.</p>
+            @else
+                <table>
+                    <tbody>
+                        @foreach ($dettes as $d)
+                            <tr>
+                                <td><a href="{{ route('achats.index', ['fournisseur' => $d['fournisseur']->id, 'non_payes' => 1]) }}">{{ $d['fournisseur']->nom }}</a></td>
+                                <td class="muted nowrap">{{ $d['fournisseur']->telephone }}</td>
+                                <td class="right nowrap"><strong>{{ mru($d['reste']) }}</strong></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
+        </div>
+    </div>
+
+    <div class="grille g-2 mt">
         {{-- Chiffre d'affaires des 7 derniers jours --}}
         <div class="card">
             <h2>Chiffre d'affaires des 7 derniers jours</h2>
@@ -223,41 +264,6 @@
                         </li>
                     @endforeach
                 </ul>
-            @endif
-        </div>
-    </div>
-
-    <div class="grille g-2 mt">
-        {{-- Achats du mois --}}
-        <div class="card">
-            <h2>Achats du mois</h2>
-            <div class="tuile">
-                <div class="valeur">{{ mru($achatsMois) }}</div>
-                <div class="detail">{{ $nbAchatsMois }} achat(s) en {{ $mois }}</div>
-            </div>
-            <p class="mt" style="margin-bottom: 0;">
-                <a href="{{ route('achats.create') }}" class="btn btn-2 btn-sm">+ Nouvel achat</a>
-                <a href="{{ route('achats.index') }}" style="margin-left: 8px;">Voir les achats →</a>
-            </p>
-        </div>
-
-        {{-- Dettes fournisseurs --}}
-        <div class="card">
-            <h2>À payer aux fournisseurs : {{ mru($totalDettes) }}</h2>
-            @if ($dettes->isEmpty())
-                <p class="muted">Aucune dette : tous les achats sont payés.</p>
-            @else
-                <table>
-                    <tbody>
-                        @foreach ($dettes as $d)
-                            <tr>
-                                <td><a href="{{ route('achats.index', ['fournisseur' => $d['fournisseur']->id, 'non_payes' => 1]) }}">{{ $d['fournisseur']->nom }}</a></td>
-                                <td class="muted nowrap">{{ $d['fournisseur']->telephone }}</td>
-                                <td class="right nowrap"><strong>{{ mru($d['reste']) }}</strong></td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
             @endif
         </div>
     </div>

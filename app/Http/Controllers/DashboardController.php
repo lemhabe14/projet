@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Achat;
 use App\Models\Commande;
+use App\Models\Depense;
 use App\Models\Fournisseur;
 use App\Models\Matiere;
 use App\Models\Production;
@@ -95,9 +96,16 @@ class DashboardController extends Controller
             ->orderBy('heure_retrait')
             ->get();
 
+        // Bénéfice simple du mois : ventes − achats − dépenses
+        $caMois = (int) Vente::where('created_at', '>=', $debutMois)->sum('total');
+        $achatsMois = (int) Achat::where('date', '>=', $debutMois->format('Y-m-d'))->sum('total');
+        $depensesMois = (int) Depense::where('date', '>=', $debutMois->format('Y-m-d'))->sum('montant');
+
         return view('dashboard', [
             'commandes' => $commandes,
-            'achatsMois' => (int) Achat::where('date', '>=', $debutMois->format('Y-m-d'))->sum('total'),
+            'depensesMois' => $depensesMois,
+            'benefice' => $caMois - $achatsMois - $depensesMois,
+            'achatsMois' => $achatsMois,
             'nbAchatsMois' => Achat::where('date', '>=', $debutMois->format('Y-m-d'))->count(),
             'dettes' => $dettes->take(5),
             'totalDettes' => (int) $dettes->sum('reste'),
@@ -115,7 +123,7 @@ class DashboardController extends Controller
             'panierMoyen' => $nbJour ? intdiv($caJour, $nbJour) : 0,
             'caHier' => $caHier,
             'caSemaine' => (int) Vente::where('created_at', '>=', $debutSemaine)->sum('total'),
-            'caMois' => (int) Vente::where('created_at', '>=', $debutMois)->sum('total'),
+            'caMois' => $caMois,
             'jours' => $jours,
             'maxJour' => max(array_column($jours, 'total')) ?: 1,
             'meilleures' => $meilleures,

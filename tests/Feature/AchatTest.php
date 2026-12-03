@@ -156,7 +156,7 @@ class AchatTest extends TestCase
         $this->assertModelExists($this->moulin);
 
         $this->get('/')->assertOk()
-            ->assertSeeInOrder(['Achats du mois', '10 000 MRU'], false)
+            ->assertSeeInOrder(['Bénéfice simple', '− Achats', '10 000 MRU'], false)
             ->assertSeeInOrder(['À payer aux fournisseurs : 6 000 MRU', 'Grand Moulin'], false);
     }
 }

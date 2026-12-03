@@ -26,7 +26,9 @@ Pas de SSO, pas de Keycloak, pas de rôles ni de permissions.
 - [x] Stock matières premières : entrées, sorties, inventaire, historique, seuil d'alerte ; alerte « Stock bas » sur le tableau de bord
 - [x] Achats et fournisseurs : achat sur plusieurs lignes, matières entrées automatiquement en stock, paiement en plusieurs fois, reste à payer par fournisseur ; achats du mois et dettes sur le tableau de bord
 - [x] Commandes clients : client, téléphone, date et heure de retrait, acompte et solde encaissés dans la caisse, à préparer / prête / retirée / annulée ; commandes du jour et de demain (et en retard) sur le tableau de bord
-- [ ] Dépenses (puis bénéfice simple et pertes sur le tableau de bord)
+- [x] Dépenses par mois et par catégorie ; bénéfice simple du mois (ventes − achats − dépenses) sur le tableau de bord
+
+La version 1 est complète.
 
 ## Plus tard (version 2)
 
