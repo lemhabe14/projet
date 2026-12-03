@@ -3,6 +3,8 @@
 ERP **simple** pour gérer une boulangerie : seulement ce qui sert vraiment au quotidien.
 Pas de SSO, pas de Keycloak, pas de rôles ni de permissions.
 
+Technique : Cloudflare Workers + Hono + D1 (voir le [README](../README.md)).
+
 ## Version 1
 
 1. **Connexion** : email + mot de passe. Tous les utilisateurs ont accès à tout.
@@ -30,12 +32,15 @@ Pas de SSO, pas de Keycloak, pas de rôles ni de permissions.
 
 - [x] Interface en français et en arabe (bouton Français · العربية dans le menu et sur la page de connexion, écriture de droite à gauche)
 
+- [x] Affichage adapté au téléphone (menu, listes en cartes, formulaires sur une colonne)
+- [x] Recettes : chaque produit indique les matières pour 1 pièce, retirées du stock quand la production est enregistrée
+
 La version 1 est complète.
 
 ## Plus tard (version 2)
 
 - Clients à crédit (livraison aux boutiques et restaurants, payée plus tard).
-- Fiches recettes et coût de revient.
+- Coût de revient des produits (à partir des recettes et des prix d'achat).
 
 ## Hors périmètre
 
