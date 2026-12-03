@@ -67,7 +67,7 @@ app.get('/fournisseurs', async (c) => {
                 </a>
             </div>
 
-            <div class="grille" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start;">
+            <div class="grille g-2-1">
                 <div class="card">
                     {fournisseurs.length === 0 ? (
                         <p class="muted">{t("Aucun fournisseur pour l'instant.")}</p>

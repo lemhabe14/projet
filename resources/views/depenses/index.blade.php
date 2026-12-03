@@ -23,7 +23,7 @@
         <div class="flash erreur">{{ $errors->first() }}</div>
     @endif
 
-    <div class="grille" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start;">
+    <div class="grille g-2-1">
         <div>
             <div class="grille g-2">
                 <div class="card tuile">

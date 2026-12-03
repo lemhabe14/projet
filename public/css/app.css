@@ -38,8 +38,10 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 /* ---------- Composants ---------- */
 .card { background: var(--surface); border: 1px solid var(--bordure); border-radius: 10px; padding: 20px; }
 .grille { display: grid; gap: 16px; }
+.grille > * { min-width: 0; } /* un tableau large ne doit pas élargir sa colonne (ni la page) */
 .g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-2-1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } /* formulaire + résumé à côté */
 .mt { margin-top: 16px; }
 .muted { color: var(--texte-2); }
 .right { text-align: end; }
@@ -152,8 +154,60 @@ textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbbfae; border-rad
     /* Saisie de la production : la colonne « Produit » reste visible pendant le défilement */
     .saisie tr:not(.groupe) > :first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface); min-width: 100px; }
     .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .g-2, .caisse { grid-template-columns: 1fr; }
+    .g-2, .g-2-1, .caisse { grid-template-columns: minmax(0, 1fr); }
+    h1 { font-size: 1.35rem; }
+    .card { padding: 14px; }
+    table { font-size: .92rem; }
+    .tuile .valeur { font-size: 1.3rem; }
     .contenu { padding: 16px; }
+}
+
+/* Listes sur téléphone : une petite carte par ligne, chaque valeur avec le titre de sa colonne */
+@media (max-width: 700px) {
+    table.empilable thead { display: none; }
+    table.empilable, table.empilable tbody, table.empilable tfoot, table.empilable tr { display: block; width: 100%; }
+    table.empilable tr { padding: 8px 0; border-bottom: 1px solid var(--grille); }
+    table.empilable tr:last-child { border-bottom: 0; }
+    /* Le titre de la colonne à gauche (à droite en arabe), la valeur de l'autre côté */
+    table.empilable td, table.empilable tfoot th { display: block; position: relative; min-height: 1.6em; padding: 4px 0; padding-inline-start: 40%; border: 0; text-align: end; }
+    table.empilable td::before { content: attr(data-label); position: absolute; inset-inline-start: 0; top: 5px; width: 38%; font-size: .82rem; font-weight: 600; color: var(--texte-2); text-align: start; }
+    table.empilable td:not([data-label]), table.empilable td[data-label=""] { padding-inline-start: 0; }
+    table.empilable td:not([data-label])::before, table.empilable td[data-label=""]::before { content: none; }
+    table.empilable td[colspan] { padding-inline-start: 0; text-align: start; }
+    table.empilable .inline { justify-content: flex-end; flex-wrap: wrap; }
+    /* Tableau sans titres de colonnes : les valeurs se suivent, alignées au début */
+    table.empilable.sans-titres td { text-align: start; }
+    table.empilable.sans-titres td.right { text-align: end; }
+    /* Filtres (recherche + liste + bouton) : passent à la ligne au lieu de déborder */
+    form.inline { flex-wrap: wrap; }
+    form.inline > input, form.inline > select { flex: 1 1 140px; min-width: 0; }
+}
+
+/* Production sur téléphone : le nom du produit sur toute la largeur, puis les chiffres sur deux lignes de trois */
+@media (max-width: 700px) {
+    .production thead { display: none; }
+    .production, .production tbody { display: block; }
+    .production tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; align-items: end; padding: 10px 0; border-bottom: 1px solid var(--grille); }
+    .production tr.groupe { display: block; padding: 0; border: 0; }
+    .production td { display: block; padding: 0; border: 0; text-align: start; position: static !important; min-width: 0 !important; }
+    .production tr.groupe td { padding: 6px 8px; }
+    .production tr:not(.groupe) > td:first-child { grid-column: 1 / -1; background: none; }
+    .production td[data-label]::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 600; color: var(--texte-2); margin-bottom: 3px; }
+    .production tr:not(.groupe) > td:first-child::before { content: none; }
+    .production input.qte-saisie { width: 100%; }
+    .production td.muted { padding: 7px 0; }
+}
+
+/* Lignes d'un achat sur téléphone : chaque ligne devient un petit bloc avec ses libellés */
+@media (max-width: 700px) {
+    .lignes-achat thead { display: none; }
+    .lignes-achat, .lignes-achat tbody { display: block; }
+    .lignes-achat tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; padding: 10px 0; border-bottom: 1px solid var(--grille); }
+    .lignes-achat td { display: block; padding: 0; border: 0; text-align: start; position: static !important; min-width: 0 !important; }
+    .lignes-achat td:nth-child(1), .lignes-achat td:nth-child(2) { grid-column: 1 / -1; }
+    .lignes-achat td[data-label]::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 600; color: var(--texte-2); margin-bottom: 3px; }
+    .lignes-achat input, .lignes-achat select { width: 100% !important; }
+    .lignes-achat .retirer .btn { padding: 9px 12px; }
 }
 
 @media print {

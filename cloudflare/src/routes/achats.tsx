@@ -306,7 +306,7 @@ app.get('/achats/create', async (c) => {
             <PremiereErreur c={c} />
 
             <form method="post" action="/achats" id="form-achat">
-                <div class="grille" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start;">
+                <div class="grille g-2-1">
                     <div class="card">
                         <div class="grille g-2">
                             <div>
@@ -335,7 +335,7 @@ app.get('/achats/create', async (c) => {
                         </div>
 
                         <h2 class="mt">{t('Ce qui a été acheté')}</h2>
-                        <table class="saisie">
+                        <table class="saisie lignes-achat">
                             <thead>
                                 <tr>
                                     <th>{t('Matière (entre dans le stock)')}</th>
@@ -390,7 +390,7 @@ app.get('/achats/create', async (c) => {
 
             <template id="modele-ligne">
                 <tr>
-                    <td>
+                    <td data-label={t('Matière (entre dans le stock)')}>
                         <select data-champ="matiere_id" aria-label={t('Matière')}>
                             <option value="">—</option>
                             {matieres.map((m) => (
@@ -400,16 +400,16 @@ app.get('/achats/create', async (c) => {
                             ))}
                         </select>
                     </td>
-                    <td>
+                    <td data-label={t('ou autre chose')}>
                         <input type="text" data-champ="designation" placeholder={t('Emballages, réparation…')} aria-label={t('Désignation')} />
                     </td>
-                    <td class="right">
+                    <td class="right" data-label={t('Quantité')}>
                         <input type="number" data-champ="quantite" min="0" step="any" class="qte-saisie" aria-label={t('Quantité')} />
                     </td>
-                    <td class="right">
+                    <td class="right" data-label={t('Montant (MRU)')}>
                         <input type="number" data-champ="montant" min="0" step="1" class="qte-saisie" style="width: 110px;" required aria-label={t('Montant')} />
                     </td>
-                    <td>
+                    <td class="retirer">
                         <button type="button" class="btn btn-2 btn-sm" data-retirer="" aria-label={t('Retirer la ligne')}>
                             ✕
                         </button>

@@ -52,7 +52,7 @@
         @else
             <form method="POST" action="{{ route('production.store', ['date' => $jour->format('Y-m-d')]) }}">
                 @csrf
-                <table class="saisie">
+                <table class="saisie production">
                     <thead>
                         <tr>
                             <th>{{ __('Produit') }}</th>

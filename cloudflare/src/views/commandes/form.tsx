@@ -33,7 +33,7 @@ export function pageFormulaire(c: Context<Env>, commande: Commande | null) {
             <form method="post" action={existe ? `/commandes/${commande.id}` : '/commandes'}>
                 {existe ? <Methode m="PUT" /> : null}
 
-                <div class="grille" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start;">
+                <div class="grille g-2-1">
                     <div class="card">
                         <div class="grille g-2">
                             <div>

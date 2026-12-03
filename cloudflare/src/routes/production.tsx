@@ -220,7 +220,7 @@ app.get('/production', async (c) => {
                     </p>
                 ) : (
                     <form method="post" action={`/production?date=${date}`}>
-                        <table class="saisie">
+                        <table class="saisie production">
                             <thead>
                                 <tr>
                                     <th>{t('Produit')}</th>

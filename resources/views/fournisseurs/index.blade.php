@@ -11,7 +11,7 @@
         <a href="{{ route('achats.index') }}" class="btn btn-2">{{ __('Voir les achats') }}</a>
     </div>
 
-    <div class="grille" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start;">
+    <div class="grille g-2-1">
         <div class="card">
             @if ($fournisseurs->isEmpty())
                 <p class="muted">{{ __('Aucun fournisseur pour l\'instant.') }}</p>

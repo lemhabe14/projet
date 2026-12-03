@@ -18,7 +18,7 @@
         @csrf
         @if ($commande->exists) @method('PUT') @endif
 
-        <div class="grille" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start;">
+        <div class="grille g-2-1">
             <div class="card">
                 <div class="grille g-2">
                     <div>
