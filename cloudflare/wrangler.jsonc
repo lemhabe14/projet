@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "boulangerie-erp",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-11-01",
+  // Fichiers statiques (CSS) servis directement par Cloudflare
+  "assets": { "directory": "./public" },
+  // Base de donnÃ©es D1 (SQLite). L'identifiant est donnÃ© par Â« npx wrangler d1 create boulangerie Â».
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "boulangerie",
+      "database_id": "60e212c6-5df0-405b-b7ca-b5bb4bbde628"
+    }
+  ]
+}

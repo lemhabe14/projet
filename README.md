@@ -50,3 +50,7 @@ cloudflared tunnel --url http://127.0.0.1:8020
 ```
 
 cloudflared affiche une adresse `https://….trycloudflare.com` à partager. Le lien ne marche que tant que l'ordinateur est allumé et que les deux commandes tournent ; l'adresse change à chaque redémarrage du tunnel. Pour un lien permanent, il faut un hébergement en ligne.
+
+## Version en ligne gratuite (Cloudflare)
+
+Le dossier `cloudflare/` contient la même application réécrite pour Cloudflare Workers + D1 (offre gratuite, en ligne même PC éteint). Voir `cloudflare/README.md`.
