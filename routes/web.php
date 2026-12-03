@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\AchatController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CaisseController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FournisseurController;
 use App\Http\Controllers\MatiereController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ProduitController;
@@ -35,6 +37,11 @@ Route::middleware('auth')->group(function () {
     // Stock des matières premières
     Route::resource('stock', MatiereController::class)->parameters(['stock' => 'matiere']);
     Route::post('/stock/{matiere}/mouvements', [MatiereController::class, 'mouvement'])->name('stock.mouvement');
+
+    // Achats et fournisseurs
+    Route::resource('achats', AchatController::class)->only(['index', 'create', 'store', 'show', 'destroy']);
+    Route::post('/achats/{achat}/paiements', [AchatController::class, 'payer'])->name('achats.payer');
+    Route::resource('fournisseurs', FournisseurController::class)->only(['index', 'store', 'edit', 'update', 'destroy']);
 
     // Catalogue
     Route::resource('produits', ProduitController::class)->except('show');

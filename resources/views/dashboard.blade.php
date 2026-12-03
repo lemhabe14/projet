@@ -200,4 +200,39 @@
             @endif
         </div>
     </div>
+
+    <div class="grille g-2 mt">
+        {{-- Achats du mois --}}
+        <div class="card">
+            <h2>Achats du mois</h2>
+            <div class="tuile">
+                <div class="valeur">{{ mru($achatsMois) }}</div>
+                <div class="detail">{{ $nbAchatsMois }} achat(s) en {{ $mois }}</div>
+            </div>
+            <p class="mt" style="margin-bottom: 0;">
+                <a href="{{ route('achats.create') }}" class="btn btn-2 btn-sm">+ Nouvel achat</a>
+                <a href="{{ route('achats.index') }}" style="margin-left: 8px;">Voir les achats →</a>
+            </p>
+        </div>
+
+        {{-- Dettes fournisseurs --}}
+        <div class="card">
+            <h2>À payer aux fournisseurs : {{ mru($totalDettes) }}</h2>
+            @if ($dettes->isEmpty())
+                <p class="muted">Aucune dette : tous les achats sont payés.</p>
+            @else
+                <table>
+                    <tbody>
+                        @foreach ($dettes as $d)
+                            <tr>
+                                <td><a href="{{ route('achats.index', ['fournisseur' => $d['fournisseur']->id, 'non_payes' => 1]) }}">{{ $d['fournisseur']->nom }}</a></td>
+                                <td class="muted nowrap">{{ $d['fournisseur']->telephone }}</td>
+                                <td class="right nowrap"><strong>{{ mru($d['reste']) }}</strong></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
+        </div>
+    </div>
 @endsection

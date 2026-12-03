@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Achat;
+use App\Models\Fournisseur;
 use App\Models\Matiere;
 use App\Models\Production;
 use App\Models\Produit;
@@ -74,7 +76,20 @@ class DashboardController extends Controller
 
         $alertesStock = Matiere::enAlerte()->orderBy('stock')->get();
 
+        // Ce qu'on doit aux fournisseurs
+        $dettes = Fournisseur::withSum('achats as total_achats', 'total')
+            ->withSum('paiements as total_paye', 'paiements_achat.montant')
+            ->get()
+            ->map(fn ($f) => ['fournisseur' => $f, 'reste' => (int) $f->total_achats - (int) $f->total_paye])
+            ->filter(fn ($d) => $d['reste'] > 0)
+            ->sortByDesc('reste')
+            ->values();
+
         return view('dashboard', [
+            'achatsMois' => (int) Achat::where('date', '>=', $debutMois->format('Y-m-d'))->sum('total'),
+            'nbAchatsMois' => Achat::where('date', '>=', $debutMois->format('Y-m-d'))->count(),
+            'dettes' => $dettes->take(5),
+            'totalDettes' => (int) $dettes->sum('reste'),
             'alertesStock' => $alertesStock,
             'production' => [
                 'saisie' => $productionJour->isNotEmpty(),
