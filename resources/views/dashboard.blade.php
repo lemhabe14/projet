@@ -50,6 +50,9 @@
         {{-- Chiffre d'affaires des 7 derniers jours --}}
         <div class="card">
             <h2>Chiffre d'affaires des 7 derniers jours</h2>
+            @if (array_sum(array_column($jours, 'total')) === 0)
+                <p class="muted">Aucune vente ces 7 derniers jours. Le graphique apparaîtra dès la première vente.</p>
+            @else
             <div class="max-label">Jour le plus haut : {{ mru($maxJour > 1 ? $maxJour : 0) }}</div>
             <div class="colonnes" role="list" aria-label="Chiffre d'affaires par jour">
                 @foreach ($jours as $jour)
@@ -76,6 +79,7 @@
                     </tbody>
                 </table>
             </details>
+            @endif
         </div>
 
         {{-- Meilleures ventes du mois --}}
@@ -141,6 +145,47 @@
                         @endforeach
                     </tbody>
                 </table>
+            @endif
+        </div>
+    </div>
+
+    <div class="grille g-2 mt">
+        {{-- Production d'aujourd'hui --}}
+        <div class="card">
+            <h2>Production d'aujourd'hui</h2>
+            @if (! $production['saisie'])
+                <p class="muted">La production du jour n'est pas encore saisie.</p>
+                <a href="{{ route('production.index') }}" class="btn btn-2 btn-sm">Saisir la production</a>
+            @else
+                <table>
+                    <tbody>
+                        <tr><td>Pièces produites</td><td class="right"><strong>{{ $production['produite'] }}</strong></td></tr>
+                        <tr><td>Invendus en fin de journée</td><td class="right"><strong>{{ $production['invendus'] }}</strong></td></tr>
+                        <tr><td>Pertes (jetés ou abîmés)</td><td class="right nowrap"><strong>{{ mru($production['pertes']) }}</strong></td></tr>
+                    </tbody>
+                </table>
+                <p class="mt" style="margin-bottom: 0;"><a href="{{ route('production.index') }}">Voir la production du jour →</a></p>
+            @endif
+        </div>
+
+        {{-- Pertes du mois --}}
+        <div class="card">
+            <h2>Pertes du mois : {{ mru($totalPertesMois) }}</h2>
+            @if ($pertesMois->isEmpty())
+                <p class="muted">Aucune perte saisie ce mois-ci.</p>
+            @else
+                @php($maxPerte = max(1, (int) $pertesMois->max('valeur')))
+                <ul class="hbarres">
+                    @foreach ($pertesMois as $perte)
+                        <li title="{{ $perte['nom'] }} : {{ $perte['quantite'] }} pièce(s), {{ mru($perte['valeur']) }}">
+                            <span class="nom">{{ $perte['nom'] }}</span>
+                            <span class="piste">
+                                <span class="barre" style="width: {{ round($perte['valeur'] * 100 / $maxPerte * 0.6, 1) }}%"></span>
+                                <span class="val">{{ mru($perte['valeur']) }} · {{ $perte['quantite'] }} pièce(s)</span>
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
             @endif
         </div>
     </div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Production;
 use App\Models\Produit;
 use App\Models\Vente;
 use App\Models\VenteLigne;
@@ -55,7 +56,30 @@ class DashboardController extends Controller
             }
         }
 
+        // Production du jour et pertes du mois
+        $productionJour = Production::where('date', $aujourdhui->format('Y-m-d'))->get();
+        $pertesMois = Production::where('date', '>=', $debutMois->format('Y-m-d'))
+            ->where('date', '<=', $aujourdhui->format('Y-m-d'))
+            ->where('pertes', '>', 0)
+            ->get()
+            ->groupBy('nom')
+            ->map(fn ($lot, $nom) => [
+                'nom' => $nom,
+                'quantite' => (int) $lot->sum('pertes'),
+                'valeur' => (int) $lot->sum(fn ($p) => $p->valeur_pertes),
+            ])
+            ->sortByDesc('valeur')
+            ->values();
+
         return view('dashboard', [
+            'production' => [
+                'saisie' => $productionJour->isNotEmpty(),
+                'produite' => (int) $productionJour->sum('quantite_produite'),
+                'invendus' => (int) $productionJour->sum('invendus'),
+                'pertes' => (int) $productionJour->sum(fn ($p) => $p->valeur_pertes),
+            ],
+            'pertesMois' => $pertesMois->take(5),
+            'totalPertesMois' => (int) $pertesMois->sum('valeur'),
             'caJour' => $caJour,
             'nbJour' => $nbJour,
             'panierMoyen' => $nbJour ? intdiv($caJour, $nbJour) : 0,

@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CaisseController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\VenteController;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/ventes', [VenteController::class, 'index'])->name('ventes.index');
     Route::get('/ventes/{vente}', [VenteController::class, 'show'])->name('ventes.show');
     Route::delete('/ventes/{vente}', [VenteController::class, 'destroy'])->name('ventes.destroy');
+
+    // Production du jour
+    Route::get('/production', [ProductionController::class, 'index'])->name('production.index');
+    Route::post('/production', [ProductionController::class, 'store'])->name('production.store');
 
     // Catalogue
     Route::resource('produits', ProduitController::class)->except('show');
