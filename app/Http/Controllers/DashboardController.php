@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Achat;
+use App\Models\Commande;
 use App\Models\Fournisseur;
 use App\Models\Matiere;
 use App\Models\Production;
@@ -45,6 +46,7 @@ class DashboardController extends Controller
         $meilleures = VenteLigne::query()
             ->join('ventes', 'ventes.id', '=', 'vente_lignes.vente_id')
             ->where('ventes.created_at', '>=', $debutMois)
+            ->whereNotNull('vente_lignes.produit_id') // sans les acomptes et soldes de commandes
             ->selectRaw('vente_lignes.nom, SUM(vente_lignes.quantite) as quantite, SUM(vente_lignes.total) as montant')
             ->groupBy('vente_lignes.nom')
             ->orderByDesc('quantite')
@@ -85,7 +87,16 @@ class DashboardController extends Controller
             ->sortByDesc('reste')
             ->values();
 
+        // Commandes à retirer d'ici demain (et celles en retard)
+        $commandes = Commande::enCours()
+            ->withSum('ventes as paye', 'total')
+            ->where('date_retrait', '<=', $aujourdhui->addDay()->format('Y-m-d'))
+            ->orderBy('date_retrait')
+            ->orderBy('heure_retrait')
+            ->get();
+
         return view('dashboard', [
+            'commandes' => $commandes,
             'achatsMois' => (int) Achat::where('date', '>=', $debutMois->format('Y-m-d'))->sum('total'),
             'nbAchatsMois' => Achat::where('date', '>=', $debutMois->format('Y-m-d'))->count(),
             'dettes' => $dettes->take(5),

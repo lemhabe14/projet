@@ -107,6 +107,9 @@ details.tableau summary { cursor: pointer; color: var(--texte-2); font-size: .85
 .onglets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .onglets button { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--bordure); background: #fff; cursor: pointer; font: inherit; }
 .onglets button.actif { background: var(--brun); color: #fff; border-color: var(--brun); }
+.onglets a.onglet { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--bordure); background: #fff; color: var(--texte); text-decoration: none; }
+.onglets a.onglet.actif { background: var(--brun); color: #fff; border-color: var(--brun); }
+textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbbfae; border-radius: 6px; font: inherit; resize: vertical; }
 .produits { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
 .produit { padding: 16px 10px; border: 1px solid var(--bordure); border-radius: 10px; background: #fff; cursor: pointer; text-align: center; font: inherit; }
 .produit:hover { border-color: var(--brun); background: #fbf5ee; }

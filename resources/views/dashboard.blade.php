@@ -57,6 +57,32 @@
         </div>
     </div>
 
+    {{-- Commandes à retirer --}}
+    <div class="card mt">
+        <div class="entete" style="margin-bottom: 8px;">
+            <h2 style="margin: 0;">Commandes à retirer aujourd'hui et demain</h2>
+            <a href="{{ route('commandes.create') }}" class="btn btn-2 btn-sm">+ Nouvelle commande</a>
+        </div>
+        @if ($commandes->isEmpty())
+            <p class="muted" style="margin: 0;">Aucune commande à retirer d'ici demain.</p>
+        @else
+            <table>
+                <tbody>
+                    @foreach ($commandes as $commande)
+                        <tr>
+                            <td class="nowrap">@include('commandes._quand')</td>
+                            <td><strong>{{ $commande->client }}</strong> <span class="muted">{{ $commande->telephone }}</span></td>
+                            <td>{{ \Illuminate\Support\Str::limit($commande->description, 60) }}</td>
+                            <td class="right nowrap">{{ $commande->reste > 0 ? 'Reste '.mru($commande->reste) : '✓ Payé' }}</td>
+                            <td>@include('commandes._statut')</td>
+                            <td class="right"><a href="{{ route('commandes.show', $commande) }}" class="btn btn-2 btn-sm">Voir</a></td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        @endif
+    </div>
+
     <div class="grille g-2 mt">
         {{-- Chiffre d'affaires des 7 derniers jours --}}
         <div class="card">

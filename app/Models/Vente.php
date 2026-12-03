@@ -15,7 +15,7 @@ class Vente extends Model
         'sedad' => 'Sedad',
     ];
 
-    protected $fillable = ['user_id', 'total', 'mode_paiement', 'montant_recu'];
+    protected $fillable = ['user_id', 'commande_id', 'total', 'mode_paiement', 'montant_recu'];
 
     protected function casts(): array
     {
@@ -33,6 +33,11 @@ class Vente extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function commande(): BelongsTo
+    {
+        return $this->belongsTo(Commande::class);
     }
 
     public function getModePaiementLibelleAttribute(): string

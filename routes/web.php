@@ -4,6 +4,7 @@ use App\Http\Controllers\AchatController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CaisseController;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\CommandeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FournisseurController;
 use App\Http\Controllers\MatiereController;
@@ -37,6 +38,12 @@ Route::middleware('auth')->group(function () {
     // Stock des matières premières
     Route::resource('stock', MatiereController::class)->parameters(['stock' => 'matiere']);
     Route::post('/stock/{matiere}/mouvements', [MatiereController::class, 'mouvement'])->name('stock.mouvement');
+
+    // Commandes clients
+    Route::resource('commandes', CommandeController::class)->except('destroy');
+    Route::post('/commandes/{commande}/prete', [CommandeController::class, 'prete'])->name('commandes.prete');
+    Route::post('/commandes/{commande}/retrait', [CommandeController::class, 'retrait'])->name('commandes.retrait');
+    Route::post('/commandes/{commande}/annuler', [CommandeController::class, 'annuler'])->name('commandes.annuler');
 
     // Achats et fournisseurs
     Route::resource('achats', AchatController::class)->only(['index', 'create', 'store', 'show', 'destroy']);
