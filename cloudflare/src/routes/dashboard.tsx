@@ -561,7 +561,7 @@ app.get('/', async (c) => {
                             <tbody>
                                 {derniereVentes.map((vente) => (
                                     <tr>
-                                        <td>
+                                        <td class="nowrap">
                                             <a href={`/ventes/${vente.id}`}>{t('N° :id', { id: vente.id })}</a>
                                         </td>
                                         <td class="muted">

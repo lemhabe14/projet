@@ -218,7 +218,7 @@
                     <tbody>
                         @foreach ($dernieres as $vente)
                             <tr>
-                                <td><a href="{{ route('ventes.show', $vente) }}">{{ __('N° :id', ['id' => $vente->id]) }}</a></td>
+                                <td class="nowrap"><a href="{{ route('ventes.show', $vente) }}">{{ __('N° :id', ['id' => $vente->id]) }}</a></td>
                                 <td class="muted">{{ $vente->created_at->isToday() ? $vente->created_at->format('H:i') : $vente->created_at->format('d/m H:i') }}</td>
                                 <td class="muted">{{ __(':nombre article(s)', ['nombre' => (int) $vente->lignes_sum_quantite]) }} · {{ $vente->mode_paiement_libelle }}</td>
                                 <td class="right nowrap"><strong>{{ mru($vente->total) }}</strong></td>
