@@ -1,0 +1,25 @@
+# Boulangerie ERP : fonctionnalités
+
+ERP **simple** pour gérer une boulangerie : seulement ce qui sert vraiment au quotidien.
+Pas de SSO, pas de Keycloak, pas de rôles ni de permissions.
+
+## Version 1
+
+1. **Connexion** : email + mot de passe. Tous les utilisateurs ont accès à tout.
+2. **Produits et prix** : catalogue (pain, viennoiseries, gâteaux…), catégorie, prix, actif / inactif.
+3. **Caisse (ventes)** : vente rapide, monnaie à rendre, paiement espèces ou mobile money (Bankily, Masrvi, Sedad…), ticket, clôture de caisse.
+4. **Production du jour** : quantités prévues et produites, invendus et pertes de fin de journée.
+5. **Stock matières premières** : farine, sucre, levure, beurre, gaz… entrées, sorties, alerte stock bas.
+6. **Achats et fournisseurs** : achat, fournisseur, montant payé et reste dû.
+7. **Commandes clients** : gâteaux sur commande (client, téléphone, date de retrait, acompte, statut).
+8. **Dépenses** : loyer, électricité, salaires, transport…
+9. **Tableau de bord** : chiffre d'affaires jour / semaine / mois, bénéfice simple, meilleures ventes, pertes.
+
+## Plus tard (version 2)
+
+- Clients à crédit (livraison aux boutiques et restaurants, payée plus tard).
+- Fiches recettes et coût de revient.
+
+## Hors périmètre
+
+SSO / Keycloak, rôles et permissions, comptabilité complète, paie et RH, plusieurs boutiques, fidélité / CRM, boutique en ligne, suivi des lots et péremptions, TVA à plusieurs taux, prévisions automatiques.
