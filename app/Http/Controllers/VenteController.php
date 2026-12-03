@@ -30,7 +30,7 @@ class VenteController extends Controller
         $parMode = [];
         foreach (Vente::MODES_PAIEMENT as $code => $libelle) {
             $lot = $ventes->where('mode_paiement', $code);
-            $parMode[$code] = ['libelle' => $libelle, 'nombre' => $lot->count(), 'total' => (int) $lot->sum('total')];
+            $parMode[$code] = ['libelle' => __($libelle), 'nombre' => $lot->count(), 'total' => (int) $lot->sum('total')];
         }
 
         return view('ventes.index', [
@@ -53,6 +53,6 @@ class VenteController extends Controller
         $date = $vente->created_at->format('Y-m-d');
         $vente->delete();
 
-        return redirect()->route('ventes.index', ['date' => $date])->with('succes', 'Vente n° '.$vente->id.' annulée.');
+        return redirect()->route('ventes.index', ['date' => $date])->with('succes', __('Vente n° :id annulée.', ['id' => $vente->id]));
     }
 }

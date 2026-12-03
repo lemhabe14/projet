@@ -35,6 +35,6 @@ class Depense extends Model
 
     public function getCategorieLibelleAttribute(): string
     {
-        return self::CATEGORIES[$this->categorie] ?? $this->categorie;
+        return __(self::CATEGORIES[$this->categorie] ?? $this->categorie);
     }
 }

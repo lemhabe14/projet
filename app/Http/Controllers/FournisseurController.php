@@ -25,7 +25,7 @@ class FournisseurController extends Controller
     {
         Fournisseur::create($this->valider($request));
 
-        return back()->with('succes', 'Fournisseur ajouté.');
+        return back()->with('succes', __('Fournisseur ajouté.'));
     }
 
     public function edit(Fournisseur $fournisseur): View
@@ -37,18 +37,18 @@ class FournisseurController extends Controller
     {
         $fournisseur->update($this->valider($request, $fournisseur));
 
-        return redirect()->route('fournisseurs.index')->with('succes', 'Fournisseur modifié.');
+        return redirect()->route('fournisseurs.index')->with('succes', __('Fournisseur modifié.'));
     }
 
     public function destroy(Fournisseur $fournisseur): RedirectResponse
     {
         if ($fournisseur->achats()->exists()) {
-            return back()->with('erreur', 'Impossible de supprimer '.$fournisseur->nom.' : il a des achats enregistrés.');
+            return back()->with('erreur', __('Impossible de supprimer :nom : il a des achats enregistrés.', ['nom' => $fournisseur->nom]));
         }
 
         $fournisseur->delete();
 
-        return redirect()->route('fournisseurs.index')->with('succes', 'Fournisseur supprimé.');
+        return redirect()->route('fournisseurs.index')->with('succes', __('Fournisseur supprimé.'));
     }
 
     private function valider(Request $request, ?Fournisseur $fournisseur = null): array

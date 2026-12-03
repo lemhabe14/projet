@@ -107,7 +107,7 @@ class ProductionController extends Controller
         });
 
         return redirect()->route('production.index', ['date' => $date])
-            ->with('succes', 'Production du '.$jour->format('d/m/Y').' enregistrée.');
+            ->with('succes', __('Production du :date enregistrée.', ['date' => $jour->format('d/m/Y')]));
     }
 
     private function jour(Request $request): CarbonImmutable

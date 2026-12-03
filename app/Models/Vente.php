@@ -42,7 +42,7 @@ class Vente extends Model
 
     public function getModePaiementLibelleAttribute(): string
     {
-        return self::MODES_PAIEMENT[$this->mode_paiement] ?? $this->mode_paiement;
+        return __(self::MODES_PAIEMENT[$this->mode_paiement] ?? $this->mode_paiement);
     }
 
     public function getMonnaieRendueAttribute(): ?int

@@ -46,10 +46,10 @@ class CommandeController extends Controller
         $acompte = (int) ($data['acompte'] ?? 0);
 
         if ($acompte > $data['prix']) {
-            throw ValidationException::withMessages(['acompte' => 'L\'acompte ne peut pas dépasser le prix ('.mru($data['prix']).').']);
+            throw ValidationException::withMessages(['acompte' => __('L\'acompte ne peut pas dépasser le prix (:prix).', ['prix' => mru($data['prix'])])]);
         }
         if ($acompte > 0 && empty($data['mode_paiement'])) {
-            throw ValidationException::withMessages(['mode_paiement' => 'Choisissez comment l\'acompte est payé.']);
+            throw ValidationException::withMessages(['mode_paiement' => __('Choisissez comment l\'acompte est payé.')]);
         }
 
         $commande = DB::transaction(function () use ($data, $acompte, $request) {
@@ -65,8 +65,8 @@ class CommandeController extends Controller
             return $commande;
         });
 
-        return redirect()->route('commandes.show', $commande)->with('succes', 'Commande n° '.$commande->id.' enregistrée.'
-            .($acompte > 0 ? ' Acompte de '.mru($acompte).' encaissé.' : ''));
+        return redirect()->route('commandes.show', $commande)->with('succes', __('Commande n° :id enregistrée.', ['id' => $commande->id])
+            .($acompte > 0 ? ' '.__('Acompte de :montant encaissé.', ['montant' => mru($acompte)]) : ''));
     }
 
     public function show(Commande $commande): View
@@ -79,7 +79,7 @@ class CommandeController extends Controller
     public function edit(Commande $commande): View|RedirectResponse
     {
         if (! $commande->est_en_cours) {
-            return redirect()->route('commandes.show', $commande)->with('erreur', 'Une commande retirée ou annulée ne peut plus être modifiée.');
+            return redirect()->route('commandes.show', $commande)->with('erreur', __('Une commande retirée ou annulée ne peut plus être modifiée.'));
         }
 
         return view('commandes.form', compact('commande'));
@@ -88,28 +88,29 @@ class CommandeController extends Controller
     public function update(Request $request, Commande $commande): RedirectResponse
     {
         if (! $commande->est_en_cours) {
-            return redirect()->route('commandes.show', $commande)->with('erreur', 'Une commande retirée ou annulée ne peut plus être modifiée.');
+            return redirect()->route('commandes.show', $commande)->with('erreur', __('Une commande retirée ou annulée ne peut plus être modifiée.'));
         }
 
         $data = $this->valider($request, nouvelle: false);
         if ($data['prix'] < $commande->paye) {
-            throw ValidationException::withMessages(['prix' => 'Le prix ne peut pas être plus bas que ce qui est déjà payé ('.mru($commande->paye).').']);
+            throw ValidationException::withMessages(['prix' => __('Le prix ne peut pas être plus bas que ce qui est déjà payé (:paye).', ['paye' => mru($commande->paye)])]);
         }
 
         $commande->update($data);
 
-        return redirect()->route('commandes.show', $commande)->with('succes', 'Commande modifiée.');
+        return redirect()->route('commandes.show', $commande)->with('succes', __('Commande modifiée.'));
     }
 
     public function prete(Commande $commande): RedirectResponse
     {
         if ($commande->statut !== 'a_preparer') {
-            return back()->with('erreur', 'Cette commande n\'est pas « à préparer ».');
+            return back()->with('erreur', __('Cette commande n\'est pas « à préparer ».'));
         }
 
         $commande->update(['statut' => 'prete']);
 
-        return back()->with('succes', 'Commande n° '.$commande->id.' prête.'.($commande->telephone ? ' Vous pouvez appeler le client au '.$commande->telephone.'.' : ''));
+        return back()->with('succes', __('Commande n° :id prête.', ['id' => $commande->id])
+            .($commande->telephone ? ' '.__('Vous pouvez appeler le client au :telephone.', ['telephone' => $commande->telephone]) : ''));
     }
 
     /**
@@ -118,7 +119,7 @@ class CommandeController extends Controller
     public function retrait(Request $request, Commande $commande): RedirectResponse
     {
         if (! $commande->est_en_cours) {
-            return back()->with('erreur', 'Cette commande est déjà retirée ou annulée.');
+            return back()->with('erreur', __('Cette commande est déjà retirée ou annulée.'));
         }
 
         $reste = $commande->reste;
@@ -133,22 +134,22 @@ class CommandeController extends Controller
             $commande->update(['statut' => 'retiree']);
         });
 
-        return back()->with('succes', 'Commande n° '.$commande->id.' retirée par '.$commande->client.'.'
-            .($reste > 0 ? ' Solde de '.mru($reste).' encaissé.' : ''));
+        return back()->with('succes', __('Commande n° :id retirée par :client.', ['id' => $commande->id, 'client' => $commande->client])
+            .($reste > 0 ? ' '.__('Solde de :montant encaissé.', ['montant' => mru($reste)]) : ''));
     }
 
     public function annuler(Commande $commande): RedirectResponse
     {
         if (! $commande->est_en_cours) {
-            return back()->with('erreur', 'Cette commande est déjà retirée ou annulée.');
+            return back()->with('erreur', __('Cette commande est déjà retirée ou annulée.'));
         }
 
         $commande->update(['statut' => 'annulee']);
 
         $paye = $commande->paye;
 
-        return back()->with('succes', 'Commande n° '.$commande->id.' annulée.'
-            .($paye > 0 ? ' L\'acompte de '.mru($paye).' reste encaissé. Si vous le rendez au client, annulez la vente correspondante (voir « Paiements »).' : ''));
+        return back()->with('succes', __('Commande n° :id annulée.', ['id' => $commande->id])
+            .($paye > 0 ? ' '.__('L\'acompte de :montant reste encaissé. Si vous le rendez au client, annulez la vente correspondante (voir « Paiements »).', ['montant' => mru($paye)]) : ''));
     }
 
     private function valider(Request $request, bool $nouvelle): array
@@ -165,7 +166,7 @@ class CommandeController extends Controller
                 'mode_paiement' => ['nullable', Rule::in(array_keys(Vente::MODES_PAIEMENT))],
             ] : []),
         ], [
-            'date_retrait.after_or_equal' => 'La date de retrait ne peut pas être passée.',
+            'date_retrait.after_or_equal' => __('La date de retrait ne peut pas être passée.'),
         ]);
     }
 }

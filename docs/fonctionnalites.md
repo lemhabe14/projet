@@ -28,6 +28,8 @@ Pas de SSO, pas de Keycloak, pas de rôles ni de permissions.
 - [x] Commandes clients : client, téléphone, date et heure de retrait, acompte et solde encaissés dans la caisse, à préparer / prête / retirée / annulée ; commandes du jour et de demain (et en retard) sur le tableau de bord
 - [x] Dépenses par mois et par catégorie ; bénéfice simple du mois (ventes − achats − dépenses) sur le tableau de bord
 
+- [x] Interface en français et en arabe (bouton Français · العربية dans le menu et sur la page de connexion, écriture de droite à gauche)
+
 La version 1 est complète.
 
 ## Plus tard (version 2)

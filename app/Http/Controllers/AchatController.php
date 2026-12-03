@@ -66,18 +66,21 @@ class AchatController extends Controller
             'lignes.*.montant' => ['required', 'integer', 'min:0', 'max:100000000'],
             'paye_maintenant' => ['nullable', 'integer', 'min:0'],
         ], [
-            'fournisseur_id.required_without' => 'Choisissez un fournisseur ou tapez le nom d\'un nouveau fournisseur.',
-            'nouveau_fournisseur.required_without' => 'Choisissez un fournisseur ou tapez le nom d\'un nouveau fournisseur.',
-            'lignes.required' => 'Ajoutez au moins une ligne.',
-            'lignes.*.designation.required_without' => 'Chaque ligne a besoin d\'une matière ou d\'une désignation.',
-            'lignes.*.quantite.required_with' => 'Indiquez la quantité achetée pour chaque matière (elle entre dans le stock).',
-            'lignes.*.montant.required' => 'Indiquez le montant de chaque ligne.',
+            'fournisseur_id.required_without' => __('Choisissez un fournisseur ou tapez le nom d\'un nouveau fournisseur.'),
+            'nouveau_fournisseur.required_without' => __('Choisissez un fournisseur ou tapez le nom d\'un nouveau fournisseur.'),
+            'lignes.required' => __('Ajoutez au moins une ligne.'),
+            'lignes.*.designation.required_without' => __('Chaque ligne a besoin d\'une matière ou d\'une désignation.'),
+            'lignes.*.quantite.required_with' => __('Indiquez la quantité achetée pour chaque matière (elle entre dans le stock).'),
+            'lignes.*.montant.required' => __('Indiquez le montant de chaque ligne.'),
         ]);
 
         $total = array_sum(array_map(fn ($l) => (int) $l['montant'], $data['lignes']));
         $payeMaintenant = (int) ($data['paye_maintenant'] ?? 0);
         if ($payeMaintenant > $total) {
-            throw ValidationException::withMessages(['paye_maintenant' => 'Le montant payé ('.mru($payeMaintenant).') dépasse le total de l\'achat ('.mru($total).').']);
+            throw ValidationException::withMessages(['paye_maintenant' => __('Le montant payé (:paye) dépasse le total de l\'achat (:total).', [
+                'paye' => mru($payeMaintenant),
+                'total' => mru($total),
+            ])]);
         }
 
         $userId = $request->user()->id;
@@ -123,7 +126,8 @@ class AchatController extends Controller
         $reste = $total - $payeMaintenant;
 
         return redirect()->route('achats.show', $achat)->with('succes',
-            'Achat enregistré : '.mru($total).'.'.($reste > 0 ? ' Reste à payer : '.mru($reste).'.' : ' Payé en entier.'));
+            __('Achat enregistré : :total.', ['total' => mru($total)]).' '
+            .($reste > 0 ? __('Reste à payer : :reste.', ['reste' => mru($reste)]) : __('Payé en entier.')));
     }
 
     public function show(Achat $achat): View
@@ -141,19 +145,19 @@ class AchatController extends Controller
             'montant' => ['required', 'integer', 'min:1', 'max:'.max(1, $reste)],
             'date' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
         ], [
-            'montant.max' => 'Le paiement dépasse le reste à payer ('.mru($reste).').',
+            'montant.max' => __('Le paiement dépasse le reste à payer (:reste).', ['reste' => mru($reste)]),
         ]);
 
         if ($reste <= 0) {
-            return back()->with('erreur', 'Cet achat est déjà payé en entier.');
+            return back()->with('erreur', __('Cet achat est déjà payé en entier.'));
         }
 
         $achat->paiements()->create($data + ['user_id' => $request->user()->id]);
 
         $nouveauReste = $reste - (int) $data['montant'];
 
-        return back()->with('succes', 'Paiement de '.mru((int) $data['montant']).' enregistré.'
-            .($nouveauReste > 0 ? ' Reste à payer : '.mru($nouveauReste).'.' : ' Achat payé en entier.'));
+        return back()->with('succes', __('Paiement de :montant enregistré.', ['montant' => mru((int) $data['montant'])]).' '
+            .($nouveauReste > 0 ? __('Reste à payer : :reste.', ['reste' => mru($nouveauReste)]) : __('Achat payé en entier.')));
     }
 
     public function destroy(Request $request, Achat $achat): RedirectResponse
@@ -171,6 +175,6 @@ class AchatController extends Controller
             $achat->delete();
         });
 
-        return redirect()->route('achats.index')->with('succes', 'Achat n° '.$achat->id.' supprimé, stock corrigé.');
+        return redirect()->route('achats.index')->with('succes', __('Achat n° :id supprimé, stock corrigé.', ['id' => $achat->id]));
     }
 }

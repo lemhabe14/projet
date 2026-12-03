@@ -14,6 +14,14 @@ use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\VenteController;
 use Illuminate\Support\Facades\Route;
 
+// Choix de la langue (accessible aussi avant la connexion)
+Route::get('/langue/{langue}', function (string $langue) {
+    abort_unless(array_key_exists($langue, \App\Http\Middleware\DefinirLangue::LANGUES), 404);
+    session(['langue' => $langue]);
+
+    return back();
+})->name('langue');
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');

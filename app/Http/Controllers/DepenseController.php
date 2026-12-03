@@ -27,7 +27,7 @@ class DepenseController extends Controller
 
         $parCategorie = $depenses->groupBy('categorie')
             ->map(fn ($lot, $code) => [
-                'libelle' => Depense::CATEGORIES[$code] ?? $code,
+                'libelle' => __(Depense::CATEGORIES[$code] ?? $code),
                 'total' => (int) $lot->sum('montant'),
             ])
             ->sortByDesc('total')
@@ -49,13 +49,16 @@ class DepenseController extends Controller
             'libelle' => ['nullable', 'required_if:categorie,autre', 'string', 'max:150'],
             'montant' => ['required', 'integer', 'min:1', 'max:100000000'],
         ], [
-            'libelle.required_if' => 'Pour « Autre », précisez de quelle dépense il s\'agit.',
+            'libelle.required_if' => __('Pour « Autre », précisez de quelle dépense il s\'agit.'),
         ]);
 
         $depense = Depense::create($data + ['user_id' => $request->user()->id]);
 
         return redirect()->route('depenses.index', ['mois' => substr($depense->date, 0, 7)])
-            ->with('succes', 'Dépense de '.mru($depense->montant).' enregistrée ('.$depense->categorie_libelle.').');
+            ->with('succes', __('Dépense de :montant enregistrée (:categorie).', [
+                'montant' => mru($depense->montant),
+                'categorie' => $depense->categorie_libelle,
+            ]));
     }
 
     public function destroy(Depense $depense): RedirectResponse
@@ -63,6 +66,6 @@ class DepenseController extends Controller
         $depense->delete();
 
         return redirect()->route('depenses.index', ['mois' => substr($depense->date, 0, 7)])
-            ->with('succes', 'Dépense supprimée.');
+            ->with('succes', __('Dépense supprimée.'));
     }
 }

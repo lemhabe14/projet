@@ -33,7 +33,7 @@ class CaisseController extends Controller
             'mode_paiement' => ['required', Rule::in(array_keys(Vente::MODES_PAIEMENT))],
             'montant_recu' => ['nullable', 'integer', 'min:0'],
         ], [
-            'lignes.required' => 'Le panier est vide.',
+            'lignes.required' => __('Le panier est vide.'),
         ]);
 
         // Regrouper les quantités par produit
@@ -46,7 +46,7 @@ class CaisseController extends Controller
         // Les prix viennent toujours de la base, jamais du navigateur
         $produits = Produit::actifs()->whereIn('id', array_keys($quantites))->get()->keyBy('id');
         if ($produits->count() !== count($quantites)) {
-            throw ValidationException::withMessages(['lignes' => 'Un produit du panier n\'est plus disponible. Rechargez la caisse.']);
+            throw ValidationException::withMessages(['lignes' => __('Un produit du panier n\'est plus disponible. Rechargez la caisse.')]);
         }
 
         $total = 0;
@@ -58,7 +58,7 @@ class CaisseController extends Controller
         if ($data['mode_paiement'] === 'especes') {
             $montantRecu = $data['montant_recu'] ?? $total; // vide = montant exact
             if ($montantRecu < $total) {
-                throw ValidationException::withMessages(['montant_recu' => 'Le montant reçu est inférieur au total ('.mru($total).').']);
+                throw ValidationException::withMessages(['montant_recu' => __('Le montant reçu est inférieur au total (:total).', ['total' => mru($total)])]);
             }
         }
 
@@ -84,9 +84,9 @@ class CaisseController extends Controller
             return $vente;
         });
 
-        $message = 'Vente enregistrée : '.mru($vente->total).'.';
+        $message = __('Vente enregistrée : :total.', ['total' => mru($vente->total)]);
         if ($vente->monnaie_rendue) {
-            $message .= ' Monnaie à rendre : '.mru($vente->monnaie_rendue).'.';
+            $message .= ' '.__('Monnaie à rendre : :monnaie.', ['monnaie' => mru($vente->monnaie_rendue)]);
         }
 
         return redirect()->route('ventes.show', $vente)->with('succes', $message);

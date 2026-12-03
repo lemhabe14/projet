@@ -37,6 +37,6 @@ class MouvementStock extends Model
 
     public function getTypeLibelleAttribute(): string
     {
-        return self::TYPES[$this->type] ?? $this->type;
+        return __(self::TYPES[$this->type] ?? $this->type);
     }
 }

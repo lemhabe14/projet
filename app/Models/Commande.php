@@ -49,7 +49,7 @@ class Commande extends Model
 
     public function getStatutLibelleAttribute(): string
     {
-        return self::STATUTS[$this->statut] ?? $this->statut;
+        return __(self::STATUTS[$this->statut] ?? $this->statut);
     }
 
     public function getPayeAttribute($valeur): int
@@ -74,12 +74,12 @@ class Commande extends Model
     {
         $date = $this->date_retrait_carbon;
         if ($this->est_en_cours && $date->isPast() && ! $date->isToday()) {
-            return 'En retard';
+            return __('En retard');
         }
 
         return match (true) {
-            $date->isToday() => "Aujourd'hui",
-            $date->isTomorrow() => 'Demain',
+            $date->isToday() => __("Aujourd'hui"),
+            $date->isTomorrow() => __('Demain'),
             default => ucfirst($date->isoFormat('ddd D MMM')),
         };
     }

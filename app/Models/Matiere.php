@@ -63,8 +63,11 @@ class Matiere extends Model
             $nouveauStock = round($matiere->stock + $variation, 3);
             if ($nouveauStock < 0) {
                 throw ValidationException::withMessages([
-                    'quantite' => 'Stock insuffisant : il reste '.qte($matiere->stock).' '.$matiere->unite
-                        .' de '.$matiere->nom.'. Si le stock réel est différent, faites un inventaire.',
+                    'quantite' => __('Stock insuffisant : il reste :quantite :unite de :nom. Si le stock réel est différent, faites un inventaire.', [
+                        'quantite' => qte($matiere->stock),
+                        'unite' => $matiere->unite,
+                        'nom' => $matiere->nom,
+                    ]),
                 ]);
             }
 

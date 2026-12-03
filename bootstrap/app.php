@@ -11,7 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Derrière un tunnel Cloudflare (ou un proxy d'hébergeur) : HTTPS et vraie adresse du visiteur
+        $middleware->trustProxies(at: '*');
+
+        // Langue de l'interface (français / arabe)
+        $middleware->web(append: [\App\Http\Middleware\DefinirLangue::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

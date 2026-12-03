@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Stock')
+@section('title', __('Stock'))
 
 @section('content')
     <div class="entete">
         <div>
-            <h1>Stock des matières premières</h1>
+            <h1>{{ __('Stock des matières premières') }}</h1>
             <p>
-                {{ $matieres->count() }} matière(s)
-                @if ($nbAlertes) · <strong style="color: #8a4b00;">⚠ {{ $nbAlertes }} à racheter</strong> @endif
+                {{ __(':nb matière(s)', ['nb' => $matieres->count()]) }}
+                @if ($nbAlertes) · <strong style="color: #8a4b00;">⚠ {{ __(':nb à racheter', ['nb' => $nbAlertes]) }}</strong> @endif
             </p>
         </div>
-        <a href="{{ route('stock.create') }}" class="btn">+ Nouvelle matière</a>
+        <a href="{{ route('stock.create') }}" class="btn">+ {{ __('Nouvelle matière') }}</a>
     </div>
 
     @if ($errors->any())
@@ -20,16 +20,16 @@
 
     <div class="card">
         @if ($matieres->isEmpty())
-            <p class="muted">Aucune matière première. <a href="{{ route('stock.create') }}">Ajoutez la farine, le sucre, la levure…</a></p>
+            <p class="muted">{{ __('Aucune matière première.') }} <a href="{{ route('stock.create') }}">{{ __('Ajoutez la farine, le sucre, la levure…') }}</a></p>
         @else
             <table>
                 <thead>
                     <tr>
-                        <th>Matière</th>
-                        <th class="right">En stock</th>
-                        <th class="right">Seuil d'alerte</th>
-                        <th>État</th>
-                        <th>Entrée / sortie rapide</th>
+                        <th>{{ __('Matière') }}</th>
+                        <th class="right">{{ __('En stock') }}</th>
+                        <th class="right">{{ __("Seuil d'alerte") }}</th>
+                        <th>{{ __('État') }}</th>
+                        <th>{{ __('Entrée / sortie rapide') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -42,13 +42,13 @@
                             <td>
                                 <form method="POST" action="{{ route('stock.mouvement', $matiere) }}" class="inline">
                                     @csrf
-                                    <select name="type" aria-label="Type de mouvement pour {{ $matiere->nom }}">
-                                        <option value="sortie">− Sortie</option>
-                                        <option value="entree">+ Entrée</option>
+                                    <select name="type" aria-label="{{ __('Type de mouvement pour :matiere', ['matiere' => $matiere->nom]) }}">
+                                        <option value="sortie">− {{ __('Sortie') }}</option>
+                                        <option value="entree">+ {{ __('Entrée') }}</option>
                                     </select>
                                     <input type="number" name="quantite" min="0" step="any" required class="qte-saisie"
-                                           aria-label="Quantité de {{ $matiere->nom }} en {{ $matiere->unite }}" placeholder="{{ $matiere->unite }}">
-                                    <button class="btn btn-2 btn-sm">OK</button>
+                                           aria-label="{{ __('Quantité de :matiere en :unite', ['matiere' => $matiere->nom, 'unite' => $matiere->unite]) }}" placeholder="{{ $matiere->unite }}">
+                                    <button class="btn btn-2 btn-sm">{{ __('OK') }}</button>
                                 </form>
                             </td>
                         </tr>
@@ -56,7 +56,7 @@
                 </tbody>
             </table>
             <p class="muted mt" style="font-size: .9rem; margin-bottom: 0;">
-                Sortie = utilisée pour la production. Entrée = achat ou livraison. Pour corriger le stock après un comptage, ouvrez la matière et faites un inventaire.
+                {{ __('Sortie = utilisée pour la production. Entrée = achat ou livraison. Pour corriger le stock après un comptage, ouvrez la matière et faites un inventaire.') }}
             </p>
         @endif
     </div>

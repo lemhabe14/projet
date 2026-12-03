@@ -37,7 +37,7 @@ class DashboardController extends Controller
             $lot = $ventes7->get($d->format('Y-m-d'), collect());
             $jours[] = [
                 'date' => $d,
-                'court' => $d->isSameDay($aujourdhui) ? "Auj." : $d->isoFormat('ddd D'),
+                'court' => $d->isSameDay($aujourdhui) ? __('Auj.') : $d->isoFormat('ddd D'),
                 'long' => $d->isoFormat('dddd D MMMM'),
                 'total' => (int) $lot->sum('total'),
                 'nombre' => $lot->count(),
@@ -58,7 +58,7 @@ class DashboardController extends Controller
         foreach (Vente::MODES_PAIEMENT as $code => $libelle) {
             $lot = $ventesJour->where('mode_paiement', $code);
             if ($lot->isNotEmpty()) {
-                $paiements[] = ['libelle' => $libelle, 'total' => (int) $lot->sum('total'), 'nombre' => $lot->count()];
+                $paiements[] = ['libelle' => __($libelle), 'total' => (int) $lot->sum('total'), 'nombre' => $lot->count()];
             }
         }
 

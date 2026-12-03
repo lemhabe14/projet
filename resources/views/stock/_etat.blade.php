@@ -1,10 +1,10 @@
 @switch($matiere->etat)
     @case('epuise')
-        <span class="badge danger">✕ Épuisé</span>
+        <span class="badge danger">✕ {{ __('Épuisé') }}</span>
         @break
     @case('bas')
-        <span class="badge alerte">⚠ Stock bas</span>
+        <span class="badge alerte">⚠ {{ __('Stock bas') }}</span>
         @break
     @default
-        <span class="badge ok">✓ OK</span>
+        <span class="badge ok">✓ {{ __('OK') }}</span>
 @endswitch

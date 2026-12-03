@@ -25,7 +25,7 @@ class CategorieController extends Controller
 
         Categorie::create($data);
 
-        return back()->with('succes', 'Catégorie ajoutée.');
+        return back()->with('succes', __('Catégorie ajoutée.'));
     }
 
     public function update(Request $request, Categorie $categorie): RedirectResponse
@@ -36,13 +36,13 @@ class CategorieController extends Controller
 
         $categorie->update($data);
 
-        return back()->with('succes', 'Catégorie renommée.');
+        return back()->with('succes', __('Catégorie renommée.'));
     }
 
     public function destroy(Categorie $categorie): RedirectResponse
     {
         $categorie->delete(); // les produits restent, sans catégorie
 
-        return back()->with('succes', 'Catégorie supprimée.');
+        return back()->with('succes', __('Catégorie supprimée.'));
     }
 }

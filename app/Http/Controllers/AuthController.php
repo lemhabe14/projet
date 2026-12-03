@@ -23,7 +23,7 @@ class AuthController extends Controller
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
-                ->withErrors(['email' => 'Email ou mot de passe incorrect.'])
+                ->withErrors(['email' => __('Email ou mot de passe incorrect.')])
                 ->onlyInput('email');
         }
 

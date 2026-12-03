@@ -1,57 +1,57 @@
 @extends('layouts.app')
 
-@section('title', 'Achats')
+@section('title', __('Achats'))
 
 @section('content')
     <div class="entete">
         <div>
-            <h1>Achats{{ $fournisseur ? ' chez '.$fournisseur->nom : '' }}</h1>
+            <h1>{{ $fournisseur ? __('Achats chez :nom', ['nom' => $fournisseur->nom]) : __('Achats') }}</h1>
             <p>
                 @if ($fournisseur)
-                    <a href="{{ route('achats.index') }}">← Tous les achats</a>
-                    @if ($fournisseur->telephone) · Tél. {{ $fournisseur->telephone }} @endif
+                    <a href="{{ route('achats.index') }}">{{ __('← Tous les achats') }}</a>
+                    @if ($fournisseur->telephone) · {{ __('Tél. :telephone', ['telephone' => $fournisseur->telephone]) }} @endif
                 @else
-                    Achats de farine, gaz, emballages… et paiements aux fournisseurs.
+                    {{ __('Achats de farine, gaz, emballages… et paiements aux fournisseurs.') }}
                 @endif
             </p>
         </div>
         <div class="inline">
-            <a href="{{ route('fournisseurs.index') }}" class="btn btn-2">Fournisseurs</a>
-            <a href="{{ route('achats.create', $fournisseur ? ['fournisseur' => $fournisseur->id] : []) }}" class="btn">+ Nouvel achat</a>
+            <a href="{{ route('fournisseurs.index') }}" class="btn btn-2">{{ __('Fournisseurs') }}</a>
+            <a href="{{ route('achats.create', $fournisseur ? ['fournisseur' => $fournisseur->id] : []) }}" class="btn">+ {{ __('Nouvel achat') }}</a>
         </div>
     </div>
 
     <div class="grille g-4">
         <div class="card tuile">
-            <div class="label">Achats du mois</div>
+            <div class="label">{{ __('Achats du mois') }}</div>
             <div class="valeur">{{ mru($achatsMois) }}</div>
             <div class="detail">{{ ucfirst(now()->isoFormat('MMMM YYYY')) }}</div>
         </div>
         <div class="card tuile">
-            <div class="label">Reste à payer</div>
+            <div class="label">{{ __('Reste à payer') }}</div>
             <div class="valeur">{{ mru($resteDu) }}</div>
-            <div class="detail">{{ $fournisseur ? 'à '.$fournisseur->nom : 'à tous les fournisseurs' }}</div>
+            <div class="detail">{{ $fournisseur ? __('à :nom', ['nom' => $fournisseur->nom]) : __('à tous les fournisseurs') }}</div>
         </div>
     </div>
 
     <div class="card mt">
         <form method="GET" class="inline" style="margin-bottom: 12px; flex-wrap: wrap;">
-            <select name="fournisseur" aria-label="Fournisseur">
-                <option value="">Tous les fournisseurs</option>
+            <select name="fournisseur" aria-label="{{ __('Fournisseur') }}">
+                <option value="">{{ __('Tous les fournisseurs') }}</option>
                 @foreach ($fournisseurs as $f)
                     <option value="{{ $f->id }}" @selected($fournisseur?->id === $f->id)>{{ $f->nom }}</option>
                 @endforeach
             </select>
-            <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="non_payes" value="1" @checked($nonPayes)> Pas encore payés</label>
-            <button class="btn btn-2">Filtrer</button>
+            <label style="margin: 0; font-weight: normal;"><input type="checkbox" name="non_payes" value="1" @checked($nonPayes)> {{ __('Pas encore payés') }}</label>
+            <button class="btn btn-2">{{ __('Filtrer') }}</button>
         </form>
 
         @if ($achats->isEmpty())
-            <p class="muted">Aucun achat{{ $nonPayes ? ' à payer' : '' }}.</p>
+            <p class="muted">{{ $nonPayes ? __('Aucun achat à payer.') : __('Aucun achat.') }}</p>
         @else
             <table>
                 <thead>
-                    <tr><th>Date</th><th>N°</th><th>Fournisseur</th><th class="right">Total</th><th class="right">Payé</th><th class="right">Reste</th><th></th></tr>
+                    <tr><th>{{ __('Date') }}</th><th>{{ __('N°') }}</th><th>{{ __('Fournisseur') }}</th><th class="right">{{ __('Total') }}</th><th class="right">{{ __('Payé') }}</th><th class="right">{{ __('Reste') }}</th><th></th></tr>
                 </thead>
                 <tbody>
                     @foreach ($achats as $achat)
@@ -65,10 +65,10 @@
                                 @if ($achat->reste > 0)
                                     <span class="badge alerte">{{ mru($achat->reste) }}</span>
                                 @else
-                                    <span class="badge ok">✓ Payé</span>
+                                    <span class="badge ok">✓ {{ __('Payé') }}</span>
                                 @endif
                             </td>
-                            <td class="right"><a href="{{ route('achats.show', $achat) }}" class="btn btn-2 btn-sm">Voir</a></td>
+                            <td class="right"><a href="{{ route('achats.show', $achat) }}" class="btn btn-2 btn-sm">{{ __('Voir') }}</a></td>
                         </tr>
                     @endforeach
                 </tbody>

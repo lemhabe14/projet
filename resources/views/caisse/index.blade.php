@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Caisse')
+@section('title', __('Caisse'))
 
 @section('content')
     <div class="entete">
         <div>
-            <h1>Caisse</h1>
-            <p>Touchez un produit pour l'ajouter au panier.</p>
+            <h1>{{ __('Caisse') }}</h1>
+            <p>{{ __("Touchez un produit pour l'ajouter au panier.") }}</p>
         </div>
     </div>
 
@@ -16,14 +16,14 @@
 
     @if ($produits->isEmpty())
         <div class="card">
-            <p class="muted">Aucun produit actif. <a href="{{ route('produits.create') }}">Ajoutez des produits</a> pour commencer à vendre.</p>
+            <p class="muted">{!! __('Aucun produit actif. :lien pour commencer à vendre.', ['lien' => '<a href="'.e(route('produits.create')).'">'.e(__('Ajoutez des produits')).'</a>']) !!}</p>
         </div>
     @else
         <div class="caisse">
             <div>
                 @if ($categories->isNotEmpty())
                     <div class="onglets" id="onglets">
-                        <button type="button" class="actif" data-categorie="">Tout</button>
+                        <button type="button" class="actif" data-categorie="">{{ __('Tout') }}</button>
                         @foreach ($categories as $categorie)
                             <button type="button" data-categorie="{{ $categorie->id }}">{{ $categorie->nom }}</button>
                         @endforeach
@@ -44,29 +44,29 @@
 
             <form method="POST" action="{{ route('caisse.store') }}" class="card panier" id="form-caisse">
                 @csrf
-                <h2>Panier</h2>
-                <p class="muted" id="panier-vide">Le panier est vide.</p>
+                <h2>{{ __('Panier') }}</h2>
+                <p class="muted" id="panier-vide">{{ __('Le panier est vide.') }}</p>
                 <table id="panier-table" hidden>
                     <tbody id="panier-lignes"></tbody>
                 </table>
                 <div id="champs-lignes"></div>
 
-                <div class="total-caisse"><span>Total</span><span id="total">0 MRU</span></div>
+                <div class="total-caisse"><span>{{ __('Total') }}</span><span id="total">0 MRU</span></div>
 
                 <div class="modes">
                     @foreach (\App\Models\Vente::MODES_PAIEMENT as $code => $libelle)
-                        <label><input type="radio" name="mode_paiement" value="{{ $code }}" @checked(old('mode_paiement', 'especes') === $code)> <span>{{ $libelle }}</span></label>
+                        <label><input type="radio" name="mode_paiement" value="{{ $code }}" @checked(old('mode_paiement', 'especes') === $code)> <span>{{ __($libelle) }}</span></label>
                     @endforeach
                 </div>
 
                 <div id="bloc-especes">
-                    <label for="montant_recu">Montant reçu (MRU)</label>
-                    <input id="montant_recu" type="number" name="montant_recu" min="0" step="1" placeholder="Vide = montant exact" value="{{ old('montant_recu') }}">
-                    <div class="rendu"><span>Monnaie à rendre</span><strong id="rendu">0 MRU</strong></div>
+                    <label for="montant_recu">{{ __('Montant reçu (MRU)') }}</label>
+                    <input id="montant_recu" type="number" name="montant_recu" min="0" step="1" placeholder="{{ __('Vide = montant exact') }}" value="{{ old('montant_recu') }}">
+                    <div class="rendu"><span>{{ __('Monnaie à rendre') }}</span><strong id="rendu">0 MRU</strong></div>
                 </div>
 
-                <button type="submit" class="btn btn-lg mt" id="valider" disabled>Valider la vente</button>
-                <button type="button" class="btn btn-2 btn-sm mt" id="vider">Vider le panier</button>
+                <button type="submit" class="btn btn-lg mt" id="valider" disabled>{{ __('Valider la vente') }}</button>
+                <button type="button" class="btn btn-2 btn-sm mt" id="vider">{{ __('Vider le panier') }}</button>
             </form>
         </div>
     @endif
@@ -79,8 +79,14 @@
     if (!form) return;
 
     const panier = new Map(); // id -> {nom, prix, quantite}
-    const fmt = n => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' MRU';
+    const iso = @js(nombre('|')).split('|'); // isole le nombre en arabe
+    const fmt = n => iso[0] + n.toLocaleString('fr-FR').replace(/ | /g, ' ') + iso[1] + ' ' + @js(__('MRU'));
     const $ = id => document.getElementById(id);
+    const txt = {
+        retirer: @js(__('Retirer un')),
+        ajouter: @js(__('Ajouter un')),
+        insuffisant: @js(__('Montant insuffisant')),
+    };
 
     function total() {
         let t = 0;
@@ -96,9 +102,9 @@
             const tr = document.createElement('tr');
             tr.innerHTML = `<td></td>
                 <td class="nowrap"><span class="qte">
-                    <button type="button" data-moins="${id}" aria-label="Retirer un">−</button>
+                    <button type="button" data-moins="${id}" aria-label="${txt.retirer}">−</button>
                     <strong>${l.quantite}</strong>
-                    <button type="button" data-plus="${id}" aria-label="Ajouter un">+</button>
+                    <button type="button" data-plus="${id}" aria-label="${txt.ajouter}">+</button>
                 </span></td>
                 <td class="right nowrap">${fmt(l.prix * l.quantite)}</td>`;
             tr.firstElementChild.textContent = l.nom;
@@ -119,7 +125,7 @@
     function calculerRendu() {
         const recu = parseInt($('montant_recu').value, 10);
         const rendu = isNaN(recu) ? 0 : recu - total();
-        $('rendu').textContent = rendu < 0 ? 'Montant insuffisant' : fmt(rendu);
+        $('rendu').textContent = rendu < 0 ? txt.insuffisant : fmt(rendu);
     }
 
     function modeEspeces() {

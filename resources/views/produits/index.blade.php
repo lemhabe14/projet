@@ -1,34 +1,34 @@
 @extends('layouts.app')
 
-@section('title', 'Produits')
+@section('title', __('Produits'))
 
 @section('content')
     <div class="entete">
         <div>
-            <h1>Produits</h1>
-            <p>{{ $produits->count() }} produit(s). Les produits inactifs n'apparaissent pas à la caisse.</p>
+            <h1>{{ __('Produits') }}</h1>
+            <p>{{ __(":nombre produit(s). Les produits inactifs n'apparaissent pas à la caisse.", ['nombre' => $produits->count()]) }}</p>
         </div>
-        <a href="{{ route('produits.create') }}" class="btn">+ Nouveau produit</a>
+        <a href="{{ route('produits.create') }}" class="btn">+ {{ __('Nouveau produit') }}</a>
     </div>
 
     <div class="card">
         <form method="GET" class="inline" style="margin-bottom: 12px;">
-            <input type="text" name="q" value="{{ request('q') }}" placeholder="Rechercher un produit" aria-label="Rechercher">
-            <select name="categorie" aria-label="Catégorie">
-                <option value="">Toutes les catégories</option>
+            <input type="text" name="q" value="{{ request('q') }}" placeholder="{{ __('Rechercher un produit') }}" aria-label="{{ __('Rechercher') }}">
+            <select name="categorie" aria-label="{{ __('Catégorie') }}">
+                <option value="">{{ __('Toutes les catégories') }}</option>
                 @foreach ($categories as $categorie)
                     <option value="{{ $categorie->id }}" @selected(request('categorie') == $categorie->id)>{{ $categorie->nom }}</option>
                 @endforeach
             </select>
-            <button class="btn btn-2">Filtrer</button>
+            <button class="btn btn-2">{{ __('Filtrer') }}</button>
         </form>
 
         @if ($produits->isEmpty())
-            <p class="muted">Aucun produit. <a href="{{ route('produits.create') }}">Ajouter le premier produit</a>.</p>
+            <p class="muted">{!! __('Aucun produit. :lien.', ['lien' => '<a href="'.e(route('produits.create')).'">'.e(__('Ajouter le premier produit')).'</a>']) !!}</p>
         @else
             <table>
                 <thead>
-                    <tr><th>Nom</th><th>Catégorie</th><th class="right">Prix</th><th>État</th><th></th></tr>
+                    <tr><th>{{ __('Nom') }}</th><th>{{ __('Catégorie') }}</th><th class="right">{{ __('Prix') }}</th><th>{{ __('État') }}</th><th></th></tr>
                 </thead>
                 <tbody>
                     @foreach ($produits as $produit)
@@ -38,12 +38,12 @@
                             <td class="right nowrap">{{ mru($produit->prix) }}</td>
                             <td>
                                 @if ($produit->actif)
-                                    <span class="badge ok">Actif</span>
+                                    <span class="badge ok">{{ __('Actif') }}</span>
                                 @else
-                                    <span class="badge">Inactif</span>
+                                    <span class="badge">{{ __('Inactif') }}</span>
                                 @endif
                             </td>
-                            <td class="right"><a href="{{ route('produits.edit', $produit) }}" class="btn btn-2 btn-sm">Modifier</a></td>
+                            <td class="right"><a href="{{ route('produits.edit', $produit) }}" class="btn btn-2 btn-sm">{{ __('Modifier') }}</a></td>
                         </tr>
                     @endforeach
                 </tbody>

@@ -1,20 +1,20 @@
 @extends('layouts.app')
 
-@section('title', 'Dépenses')
+@section('title', __('Dépenses'))
 
 @section('content')
     <div class="entete">
         <div>
-            <h1>Dépenses de {{ $mois->isoFormat('MMMM YYYY') }}</h1>
-            <p>Loyer, électricité, salaires, transport… Les achats de farine, sucre, etc. se saisissent dans <a href="{{ route('achats.index') }}">Achats</a>.</p>
+            <h1>{{ __('Dépenses de :mois', ['mois' => $mois->isoFormat('MMMM YYYY')]) }}</h1>
+            <p>{{ __('Loyer, électricité, salaires, transport… Les achats de farine, sucre, etc. se saisissent dans') }} <a href="{{ route('achats.index') }}">{{ __('Achats') }}</a>.</p>
         </div>
         <div class="inline">
-            <a href="{{ route('depenses.index', ['mois' => $mois->subMonth()->format('Y-m')]) }}" class="btn btn-2" aria-label="Mois précédent">←</a>
+            <a href="{{ route('depenses.index', ['mois' => $mois->subMonth()->format('Y-m')]) }}" class="btn btn-2" aria-label="{{ __('Mois précédent') }}">{{ __('←') }}</a>
             <form method="GET" class="inline">
-                <input type="month" name="mois" value="{{ $mois->format('Y-m') }}" max="{{ now()->format('Y-m') }}" aria-label="Mois" onchange="this.form.submit()">
+                <input type="month" name="mois" value="{{ $mois->format('Y-m') }}" max="{{ now()->format('Y-m') }}" aria-label="{{ __('Mois') }}" onchange="this.form.submit()">
             </form>
             @if ($mois->lt(today()->startOfMonth()))
-                <a href="{{ route('depenses.index', ['mois' => $mois->addMonth()->format('Y-m')]) }}" class="btn btn-2" aria-label="Mois suivant">→</a>
+                <a href="{{ route('depenses.index', ['mois' => $mois->addMonth()->format('Y-m')]) }}" class="btn btn-2" aria-label="{{ __('Mois suivant') }}">{{ __('→') }}</a>
             @endif
         </div>
     </div>
@@ -27,20 +27,20 @@
         <div>
             <div class="grille g-2">
                 <div class="card tuile">
-                    <div class="label">Total du mois</div>
+                    <div class="label">{{ __('Total du mois') }}</div>
                     <div class="valeur">{{ mru($total) }}</div>
-                    <div class="detail">{{ $depenses->count() }} dépense(s)</div>
+                    <div class="detail">{{ __(':nb dépense(s)', ['nb' => $depenses->count()]) }}</div>
                 </div>
                 <div class="card">
-                    <h2 style="font-size: .95rem;">Par catégorie</h2>
+                    <h2 style="font-size: .95rem;">{{ __('Par catégorie') }}</h2>
                     @if ($parCategorie->isEmpty())
-                        <p class="muted" style="margin: 0;">Rien ce mois-ci.</p>
+                        <p class="muted" style="margin: 0;">{{ __('Rien ce mois-ci.') }}</p>
                     @else
                         @php($max = max(1, $parCategorie->max('total')))
                         <ul class="hbarres">
                             @foreach ($parCategorie as $c)
-                                <li title="{{ $c['libelle'] }} : {{ mru($c['total']) }}">
-                                    <span class="nom">{{ $c['libelle'] }}</span>
+                                <li title="{{ __($c['libelle']) }} : {{ mru($c['total']) }}">
+                                    <span class="nom">{{ __($c['libelle']) }}</span>
                                     <span class="piste">
                                         <span class="barre" style="width: {{ round($c['total'] * 100 / $max * 0.5, 1) }}%"></span>
                                         <span class="val">{{ mru($c['total']) }}</span>
@@ -54,11 +54,11 @@
 
             <div class="card mt">
                 @if ($depenses->isEmpty())
-                    <p class="muted">Aucune dépense ce mois-ci.</p>
+                    <p class="muted">{{ __('Aucune dépense ce mois-ci.') }}</p>
                 @else
                     <table>
                         <thead>
-                            <tr><th>Date</th><th>Catégorie</th><th>Détail</th><th class="right">Montant</th><th>Par</th><th></th></tr>
+                            <tr><th>{{ __('Date') }}</th><th>{{ __('Catégorie') }}</th><th>{{ __('Détail') }}</th><th class="right">{{ __('Montant') }}</th><th>{{ __('Par') }}</th><th></th></tr>
                         </thead>
                         <tbody>
                             @foreach ($depenses as $d)
@@ -70,9 +70,9 @@
                                     <td class="muted">{{ $d->user?->name ?? '—' }}</td>
                                     <td class="right">
                                         <form method="POST" action="{{ route('depenses.destroy', $d) }}"
-                                              onsubmit="return confirm(@js('Supprimer la dépense « '.$d->categorie_libelle.($d->libelle ? ' – '.$d->libelle : '').' » de '.mru($d->montant).' ?'))">
+                                              onsubmit="return confirm(@js(__('Supprimer la dépense « :depense » de :montant ?', ['depense' => $d->categorie_libelle.($d->libelle ? ' – '.$d->libelle : ''), 'montant' => mru($d->montant)])))">
                                             @csrf @method('DELETE')
-                                            <button class="btn btn-danger btn-sm" aria-label="Supprimer">✕</button>
+                                            <button class="btn btn-danger btn-sm" aria-label="{{ __('Supprimer') }}">✕</button>
                                         </form>
                                     </td>
                                 </tr>
@@ -84,26 +84,26 @@
         </div>
 
         <div class="card">
-            <h2>Nouvelle dépense</h2>
+            <h2>{{ __('Nouvelle dépense') }}</h2>
             <form method="POST" action="{{ route('depenses.store') }}">
                 @csrf
-                <label for="date">Date</label>
+                <label for="date">{{ __('Date') }}</label>
                 <input id="date" type="date" name="date" value="{{ old('date', now()->format('Y-m-d')) }}" max="{{ now()->format('Y-m-d') }}" required>
 
-                <label for="categorie">Catégorie</label>
+                <label for="categorie">{{ __('Catégorie') }}</label>
                 <select id="categorie" name="categorie" required>
                     @foreach (\App\Models\Depense::CATEGORIES as $code => $libelle)
-                        <option value="{{ $code }}" @selected(old('categorie') === $code)>{{ $libelle }}</option>
+                        <option value="{{ $code }}" @selected(old('categorie') === $code)>{{ __($libelle) }}</option>
                     @endforeach
                 </select>
 
-                <label for="libelle">Détail (facultatif)</label>
-                <input id="libelle" type="text" name="libelle" value="{{ old('libelle') }}" maxlength="150" placeholder="Exemple : salaire de Mohamed, facture SOMELEC">
+                <label for="libelle">{{ __('Détail (facultatif)') }}</label>
+                <input id="libelle" type="text" name="libelle" value="{{ old('libelle') }}" maxlength="150" placeholder="{{ __('Exemple : salaire de Mohamed, facture SOMELEC') }}">
 
-                <label for="montant">Montant (MRU)</label>
+                <label for="montant">{{ __('Montant (MRU)') }}</label>
                 <input id="montant" type="number" name="montant" min="1" step="1" value="{{ old('montant') }}" required>
 
-                <button class="btn mt">Ajouter</button>
+                <button class="btn mt">{{ __('Ajouter') }}</button>
             </form>
         </div>
     </div>

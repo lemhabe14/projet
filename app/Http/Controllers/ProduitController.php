@@ -36,7 +36,7 @@ class ProduitController extends Controller
     {
         Produit::create($this->valider($request));
 
-        return redirect()->route('produits.index')->with('succes', 'Produit ajouté.');
+        return redirect()->route('produits.index')->with('succes', __('Produit ajouté.'));
     }
 
     public function edit(Produit $produit): View
@@ -51,14 +51,14 @@ class ProduitController extends Controller
     {
         $produit->update($this->valider($request));
 
-        return redirect()->route('produits.index')->with('succes', 'Produit modifié.');
+        return redirect()->route('produits.index')->with('succes', __('Produit modifié.'));
     }
 
     public function destroy(Produit $produit): RedirectResponse
     {
         $produit->delete(); // les anciennes ventes gardent le nom et le prix
 
-        return redirect()->route('produits.index')->with('succes', 'Produit supprimé.');
+        return redirect()->route('produits.index')->with('succes', __('Produit supprimé.'));
     }
 
     private function valider(Request $request): array

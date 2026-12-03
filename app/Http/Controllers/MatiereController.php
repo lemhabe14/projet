@@ -38,7 +38,7 @@ class MatiereController extends Controller
             $matiere->mouvement('inventaire', $stockInitial, $request->user()->id, 'Stock de départ');
         }
 
-        return redirect()->route('stock.index')->with('succes', $matiere->nom.' ajouté(e) au stock.');
+        return redirect()->route('stock.index')->with('succes', __(':nom ajouté(e) au stock.', ['nom' => $matiere->nom]));
     }
 
     public function show(Matiere $matiere): View
@@ -58,14 +58,14 @@ class MatiereController extends Controller
     {
         $matiere->update($this->valider($request, $matiere));
 
-        return redirect()->route('stock.show', $matiere)->with('succes', 'Matière modifiée.');
+        return redirect()->route('stock.show', $matiere)->with('succes', __('Matière modifiée.'));
     }
 
     public function destroy(Matiere $matiere): RedirectResponse
     {
         $matiere->delete();
 
-        return redirect()->route('stock.index')->with('succes', $matiere->nom.' supprimé(e) du stock.');
+        return redirect()->route('stock.index')->with('succes', __(':nom supprimé(e) du stock.', ['nom' => $matiere->nom]));
     }
 
     /**
@@ -78,18 +78,19 @@ class MatiereController extends Controller
             'quantite' => ['required', 'numeric', 'max:9999999', $request->input('type') === 'inventaire' ? 'min:0' : 'gt:0'],
             'note' => ['nullable', 'string', 'max:255'],
         ], [
-            'quantite.gt' => 'La quantité doit être plus grande que 0.',
+            'quantite.gt' => __('La quantité doit être plus grande que 0.'),
         ]);
 
         $matiere->mouvement($data['type'], (float) $data['quantite'], $request->user()->id, $data['note'] ?? null);
 
+        $valeurs = ['quantite' => qte($data['quantite']), 'unite' => $matiere->unite, 'nom' => $matiere->nom];
         $message = match ($data['type']) {
-            'entree' => 'Entrée de '.qte($data['quantite']).' '.$matiere->unite.' de '.$matiere->nom.'.',
-            'sortie' => 'Sortie de '.qte($data['quantite']).' '.$matiere->unite.' de '.$matiere->nom.'.',
-            'inventaire' => 'Inventaire de '.$matiere->nom.' : '.qte($data['quantite']).' '.$matiere->unite.'.',
+            'entree' => __('Entrée de :quantite :unite de :nom.', $valeurs),
+            'sortie' => __('Sortie de :quantite :unite de :nom.', $valeurs),
+            'inventaire' => __('Inventaire de :nom : :quantite :unite.', $valeurs),
         };
 
-        return back()->with('succes', $message.' Stock : '.qte($matiere->stock).' '.$matiere->unite.'.');
+        return back()->with('succes', $message.' '.__('Stock : :quantite :unite.', ['quantite' => qte($matiere->stock), 'unite' => $matiere->unite]));
     }
 
     private function valider(Request $request, ?Matiere $matiere = null): array
