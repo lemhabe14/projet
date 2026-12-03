@@ -15,6 +15,17 @@
         <div class="flash">Pour commencer, <a href="{{ route('produits.create') }}">ajoutez vos produits</a> avec leurs prix, puis faites vos ventes depuis la <a href="{{ route('caisse') }}">caisse</a>.</div>
     @endif
 
+    @if ($alertesStock->isNotEmpty())
+        <div class="flash alerte" role="alert">
+            <strong>⚠ Stock bas :</strong>
+            @foreach ($alertesStock as $matiere)
+                <a href="{{ route('stock.show', $matiere) }}">{{ $matiere->nom }}</a>
+                ({{ $matiere->etat === 'epuise' ? 'épuisé' : qte($matiere->stock).' '.$matiere->unite.' restant' }})@if (! $loop->last), @endif
+            @endforeach
+            — <a href="{{ route('stock.index') }}">voir le stock</a>
+        </div>
+    @endif
+
     {{-- Chiffres clés --}}
     <div class="grille g-4">
         <div class="card tuile">

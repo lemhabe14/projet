@@ -16,6 +16,7 @@
                 <a href="{{ route('caisse') }}" @class(['actif' => request()->routeIs('caisse')])>Caisse</a>
                 <a href="{{ route('ventes.index') }}" @class(['actif' => request()->routeIs('ventes.*')])>Ventes</a>
                 <a href="{{ route('production.index') }}" @class(['actif' => request()->routeIs('production.*')])>Production</a>
+                <a href="{{ route('stock.index') }}" @class(['actif' => request()->routeIs('stock.*')])>Stock</a>
                 <a href="{{ route('produits.index') }}" @class(['actif' => request()->routeIs('produits.*')])>Produits</a>
                 <a href="{{ route('categories.index') }}" @class(['actif' => request()->routeIs('categories.*')])>Catégories</a>
             </nav>

@@ -23,7 +23,7 @@ Pas de SSO, pas de Keycloak, pas de rôles ni de permissions.
 - [x] Ventes du jour et clôture de caisse (totaux par mode de paiement, impression)
 - [x] Tableau de bord : chiffre d'affaires jour / semaine / mois, comparaison avec hier, 7 derniers jours, meilleures ventes, paiements du jour, dernières ventes
 - [x] Production du jour : prévu, produit, vendu (depuis la caisse), invendus, pertes, écart à vérifier ; production et pertes du mois sur le tableau de bord
-- [ ] Stock matières premières
+- [x] Stock matières premières : entrées, sorties, inventaire, historique, seuil d'alerte ; alerte « Stock bas » sur le tableau de bord
 - [ ] Achats et fournisseurs
 - [ ] Commandes clients
 - [ ] Dépenses (puis bénéfice simple et pertes sur le tableau de bord)

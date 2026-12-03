@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Matiere;
 use App\Models\Production;
 use App\Models\Produit;
 use App\Models\Vente;
@@ -71,7 +72,10 @@ class DashboardController extends Controller
             ->sortByDesc('valeur')
             ->values();
 
+        $alertesStock = Matiere::enAlerte()->orderBy('stock')->get();
+
         return view('dashboard', [
+            'alertesStock' => $alertesStock,
             'production' => [
                 'saisie' => $productionJour->isNotEmpty(),
                 'produite' => (int) $productionJour->sum('quantite_produite'),

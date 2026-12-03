@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CaisseController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MatiereController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\VenteController;
@@ -30,6 +31,10 @@ Route::middleware('auth')->group(function () {
     // Production du jour
     Route::get('/production', [ProductionController::class, 'index'])->name('production.index');
     Route::post('/production', [ProductionController::class, 'store'])->name('production.store');
+
+    // Stock des matières premières
+    Route::resource('stock', MatiereController::class)->parameters(['stock' => 'matiere']);
+    Route::post('/stock/{matiere}/mouvements', [MatiereController::class, 'mouvement'])->name('stock.mouvement');
 
     // Catalogue
     Route::resource('produits', ProduitController::class)->except('show');
