@@ -179,6 +179,30 @@ CREATE TABLE IF NOT EXISTS depenses (
 );
 CREATE INDEX IF NOT EXISTS depenses_date ON depenses(date);
 
+-- Visites : une ligne par visiteur et par jour (à consulter dans la console D1 de Cloudflare).
+-- Exemple :
+--   select day as jour, device as appareil, os as systeme, browser as navigateur,
+--          page_views as ecrans, logged_in as connecte,
+--          time(first_at / 1000, 'unixepoch') as premiere_heure,
+--          time(last_at / 1000, 'unixepoch') as derniere_heure
+--   from visits order by last_at desc;
+CREATE TABLE IF NOT EXISTS visits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    visitor TEXT NOT NULL,               -- identifiant anonyme gardé dans un cookie (1 an)
+    day TEXT NOT NULL,                   -- AAAA-MM-JJ (UTC = heure de Mauritanie)
+    device TEXT NOT NULL,                -- Téléphone, Tablette, Ordinateur
+    os TEXT NOT NULL,                    -- Android, iPhone, iPad, Windows, macOS, Linux…
+    browser TEXT NOT NULL,               -- Chrome, Safari, Samsung Internet, Firefox…
+    country TEXT,                        -- code pays (MR, FR…)
+    page_views INTEGER NOT NULL DEFAULT 1, -- nombre d'écrans ouverts ce jour-là
+    logged_in INTEGER NOT NULL DEFAULT 0,  -- 1 si la personne s'est connectée à l'ERP
+    user_name TEXT,                      -- nom du compte utilisé
+    first_at INTEGER NOT NULL,           -- millisecondes depuis 1970
+    last_at INTEGER NOT NULL,
+    UNIQUE (visitor, day)
+);
+CREATE INDEX IF NOT EXISTS visits_last_at ON visits(last_at);
+
 -- ---------- Données d'exemple (prix fictifs, à remplacer par les vrais) ----------
 INSERT OR IGNORE INTO categories (id, nom) VALUES
     (1, 'Pains'), (2, 'Viennoiseries'), (3, 'Gâteaux'), (4, 'Boissons');

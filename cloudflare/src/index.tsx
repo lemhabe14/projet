@@ -11,6 +11,7 @@ import { refuser, urlPrecedente } from './lib/formulaire';
 import { ErreurValidation } from './lib/modeles';
 import { HTTPException } from 'hono/http-exception';
 import { Layout } from './views/layout';
+import { compterVisites } from './lib/visites';
 
 import auth from './routes/auth';
 import dashboard from './routes/dashboard';
@@ -50,6 +51,9 @@ app.get('/langue/:code', (c) => {
 });
 
 app.use('*', sessionMiddleware);
+
+// Compte les visites (table visits : appareil, système, navigateur)
+app.use('*', compterVisites);
 
 app.route('/', auth);
 

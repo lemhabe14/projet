@@ -67,6 +67,20 @@ npx wrangler d1 execute boulangerie --remote --file=admin.sql
 
 La même commande crée un autre compte si l'e-mail est différent (tous les comptes ont accès à tout, il n'y a pas de rôles). Supprimez ensuite `admin.sql` (il n'est pas envoyé sur GitHub).
 
+## Voir les visites
+
+Chaque visite est comptée dans la table `visits` de D1 : une ligne par visiteur et par jour, avec l'appareil (Téléphone, Tablette, Ordinateur), le système (Android, iPhone, Windows…), le navigateur, le pays, le nombre d'écrans ouverts et si la personne s'est connectée.
+
+Dans Cloudflare : **Storage & databases → D1 → boulangerie → Console**, puis coller :
+
+```sql
+select day as jour, device as appareil, os as systeme, browser as navigateur,
+       page_views as ecrans, logged_in as connecte,
+       time(first_at / 1000, 'unixepoch') as premiere_heure,
+       time(last_at / 1000, 'unixepoch') as derniere_heure
+from visits order by last_at desc;
+```
+
 ## Langues
 
 Lien « Français · العربية » dans le menu et sur la page de connexion. Les traductions sont dans `src/lang/ar.json` (la clé est le texte français), les messages d'erreur dans `src/lang/validation.json`.
