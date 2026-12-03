@@ -3,8 +3,9 @@
 @section('title', 'Connexion')
 
 @section('content')
-    <div class="card" style="max-width: 400px; margin: 60px auto;">
-        <h1 style="margin-top: 0;">{{ config('app.name') }}</h1>
+    <div class="card">
+        <h1>{{ config('app.name') }}</h1>
+        <p class="muted" style="margin-top: 0;">Connectez-vous pour continuer.</p>
 
         <form method="POST" action="{{ route('login') }}">
             @csrf
@@ -20,7 +21,7 @@
                 <input type="checkbox" name="remember"> Se souvenir de moi
             </label>
 
-            <button type="submit" class="btn" style="margin-top: 16px; width: 100%;">Se connecter</button>
+            <button type="submit" class="btn btn-lg mt">Se connecter</button>
         </form>
     </div>
 @endsection

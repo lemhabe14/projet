@@ -1,6 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CaisseController;
+use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProduitController;
+use App\Http\Controllers\VenteController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -9,6 +14,21 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', fn () => view('dashboard'))->name('dashboard');
+    Route::get('/', DashboardController::class)->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Caisse
+    Route::get('/caisse', [CaisseController::class, 'index'])->name('caisse');
+    Route::post('/caisse', [CaisseController::class, 'store'])->name('caisse.store');
+
+    // Ventes (historique, ticket, clôture du jour)
+    Route::get('/ventes', [VenteController::class, 'index'])->name('ventes.index');
+    Route::get('/ventes/{vente}', [VenteController::class, 'show'])->name('ventes.show');
+    Route::delete('/ventes/{vente}', [VenteController::class, 'destroy'])->name('ventes.destroy');
+
+    // Catalogue
+    Route::resource('produits', ProduitController::class)->except('show');
+    Route::resource('categories', CategorieController::class)
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->parameters(['categories' => 'categorie']);
 });

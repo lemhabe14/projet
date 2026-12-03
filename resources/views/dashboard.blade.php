@@ -3,8 +3,145 @@
 @section('title', 'Tableau de bord')
 
 @section('content')
-    <div class="card">
-        <h1 style="margin-top: 0;">Tableau de bord</h1>
-        <p>Bienvenue, {{ auth()->user()->name }}.</p>
+    <div class="entete">
+        <div>
+            <h1>Tableau de bord</h1>
+            <p>{{ ucfirst(now()->isoFormat('dddd D MMMM YYYY')) }} · Bonjour {{ auth()->user()->name }}</p>
+        </div>
+        <a href="{{ route('caisse') }}" class="btn">+ Nouvelle vente</a>
+    </div>
+
+    @if ($nbProduits === 0)
+        <div class="flash">Pour commencer, <a href="{{ route('produits.create') }}">ajoutez vos produits</a> avec leurs prix, puis faites vos ventes depuis la <a href="{{ route('caisse') }}">caisse</a>.</div>
+    @endif
+
+    {{-- Chiffres clés --}}
+    <div class="grille g-4">
+        <div class="card tuile">
+            <div class="label">Chiffre d'affaires aujourd'hui</div>
+            <div class="valeur">{{ mru($caJour) }}</div>
+            <div class="detail">
+                @if ($caHier > 0)
+                    @php($ecart = (int) round(($caJour - $caHier) * 100 / $caHier))
+                    <span style="color: {{ $ecart >= 0 ? 'var(--vert)' : 'var(--rouge)' }}">{{ $ecart >= 0 ? '▲ +' : '▼ ' }}{{ $ecart }} %</span> par rapport à hier
+                @else
+                    Hier : {{ mru($caHier) }}
+                @endif
+            </div>
+        </div>
+        <div class="card tuile">
+            <div class="label">Ventes aujourd'hui</div>
+            <div class="valeur">{{ $nbJour }}</div>
+            <div class="detail">Panier moyen : {{ mru($panierMoyen) }}</div>
+        </div>
+        <div class="card tuile">
+            <div class="label">Cette semaine</div>
+            <div class="valeur">{{ mru($caSemaine) }}</div>
+            <div class="detail">Depuis lundi</div>
+        </div>
+        <div class="card tuile">
+            <div class="label">Ce mois</div>
+            <div class="valeur">{{ mru($caMois) }}</div>
+            <div class="detail">{{ ucfirst($mois) }}</div>
+        </div>
+    </div>
+
+    <div class="grille g-2 mt">
+        {{-- Chiffre d'affaires des 7 derniers jours --}}
+        <div class="card">
+            <h2>Chiffre d'affaires des 7 derniers jours</h2>
+            <div class="max-label">Jour le plus haut : {{ mru($maxJour > 1 ? $maxJour : 0) }}</div>
+            <div class="colonnes" role="list" aria-label="Chiffre d'affaires par jour">
+                @foreach ($jours as $jour)
+                    <div class="colonne" role="listitem" tabindex="0"
+                         aria-label="{{ $jour['long'] }} : {{ mru($jour['total']) }}, {{ $jour['nombre'] }} vente(s)">
+                        <div class="barre" style="height: {{ round($jour['total'] * 100 / $maxJour, 1) }}%"></div>
+                        <div class="bulle"><strong>{{ ucfirst($jour['long']) }}</strong><br>{{ mru($jour['total']) }} · {{ $jour['nombre'] }} vente(s)</div>
+                    </div>
+                @endforeach
+            </div>
+            <div class="jours" aria-hidden="true">
+                @foreach ($jours as $jour)
+                    <div @if ($loop->last) style="font-weight: 600; color: var(--texte);" @endif>{{ $jour['court'] }}</div>
+                @endforeach
+            </div>
+            <details class="tableau">
+                <summary>Voir le tableau</summary>
+                <table class="mt">
+                    <thead><tr><th>Jour</th><th class="right">Ventes</th><th class="right">Chiffre d'affaires</th></tr></thead>
+                    <tbody>
+                        @foreach ($jours as $jour)
+                            <tr><td>{{ ucfirst($jour['long']) }}</td><td class="right">{{ $jour['nombre'] }}</td><td class="right nowrap">{{ mru($jour['total']) }}</td></tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </details>
+        </div>
+
+        {{-- Meilleures ventes du mois --}}
+        <div class="card">
+            <h2>Meilleures ventes du mois</h2>
+            @if ($meilleures->isEmpty())
+                <p class="muted">Pas encore de ventes ce mois-ci.</p>
+            @else
+                @php($maxQte = max(1, (int) $meilleures->max('quantite')))
+                <ul class="hbarres">
+                    @foreach ($meilleures as $produit)
+                        <li title="{{ $produit->nom }} : {{ $produit->quantite }} vendu(s), {{ mru((int) $produit->montant) }}">
+                            <span class="nom">{{ $produit->nom }}</span>
+                            <span class="piste">
+                                <span class="barre" style="width: {{ round($produit->quantite * 100 / $maxQte * 0.75, 1) }}%"></span>
+                                <span class="val">{{ $produit->quantite }} · {{ mru((int) $produit->montant) }}</span>
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
+    </div>
+
+    <div class="grille g-2 mt">
+        {{-- Encaissements du jour par mode de paiement --}}
+        <div class="card">
+            <h2>Encaissements d'aujourd'hui par mode de paiement</h2>
+            @if (empty($paiements))
+                <p class="muted">Aucune vente aujourd'hui.</p>
+            @else
+                @php($maxPaiement = max(1, max(array_column($paiements, 'total'))))
+                <ul class="hbarres">
+                    @foreach ($paiements as $p)
+                        <li title="{{ $p['libelle'] }} : {{ mru($p['total']) }}, {{ $p['nombre'] }} vente(s)">
+                            <span class="nom">{{ $p['libelle'] }}</span>
+                            <span class="piste">
+                                <span class="barre" style="width: {{ round($p['total'] * 100 / $maxPaiement * 0.6, 1) }}%"></span>
+                                <span class="val">{{ mru($p['total']) }} · {{ $p['nombre'] }} vente(s)</span>
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+            <p class="mt" style="margin-bottom: 0;"><a href="{{ route('ventes.index') }}">Voir la clôture de caisse →</a></p>
+        </div>
+
+        {{-- Dernières ventes --}}
+        <div class="card">
+            <h2>Dernières ventes</h2>
+            @if ($dernieres->isEmpty())
+                <p class="muted">Aucune vente enregistrée.</p>
+            @else
+                <table>
+                    <tbody>
+                        @foreach ($dernieres as $vente)
+                            <tr>
+                                <td><a href="{{ route('ventes.show', $vente) }}">N° {{ $vente->id }}</a></td>
+                                <td class="muted">{{ $vente->created_at->isToday() ? $vente->created_at->format('H:i') : $vente->created_at->format('d/m H:i') }}</td>
+                                <td class="muted">{{ (int) $vente->lignes_sum_quantite }} article(s) · {{ $vente->mode_paiement_libelle }}</td>
+                                <td class="right nowrap"><strong>{{ mru($vente->total) }}</strong></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
+        </div>
     </div>
 @endsection

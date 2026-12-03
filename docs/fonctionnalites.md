@@ -15,6 +15,19 @@ Pas de SSO, pas de Keycloak, pas de rôles ni de permissions.
 8. **Dépenses** : loyer, électricité, salaires, transport…
 9. **Tableau de bord** : chiffre d'affaires jour / semaine / mois, bénéfice simple, meilleures ventes, pertes.
 
+## Avancement
+
+- [x] Connexion
+- [x] Produits et catégories
+- [x] Caisse : vente, monnaie à rendre, espèces / Bankily / Masrvi / Sedad, ticket imprimable, annulation d'une vente
+- [x] Ventes du jour et clôture de caisse (totaux par mode de paiement, impression)
+- [x] Tableau de bord : chiffre d'affaires jour / semaine / mois, comparaison avec hier, 7 derniers jours, meilleures ventes, paiements du jour, dernières ventes
+- [ ] Production du jour (invendus, pertes)
+- [ ] Stock matières premières
+- [ ] Achats et fournisseurs
+- [ ] Commandes clients
+- [ ] Dépenses (puis bénéfice simple et pertes sur le tableau de bord)
+
 ## Plus tard (version 2)
 
 - Clients à crédit (livraison aux boutiques et restaurants, payée plus tard).
