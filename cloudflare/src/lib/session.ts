@@ -144,7 +144,15 @@ export const sessionMiddleware = createMiddleware<Env>(async (c, next) => {
 /** Pages réservées aux personnes connectées. */
 export const authentifie = createMiddleware<Env>(async (c, next) => {
     if (!c.var.user) {
-        if (c.req.method === 'GET') c.var.session.put('url_voulue', new URL(c.req.url).pathname + new URL(c.req.url).search);
+        const url = new URL(c.req.url);
+        // Fichiers (icônes demandées automatiquement par le téléphone, etc.) : pas de redirection
+        if (/\.[a-z0-9]{2,5}$/i.test(url.pathname)) return c.notFound();
+        // On ne retient que les vraies pages ouvertes par la personne, pour y revenir après la connexion
+        const destination = c.req.header('sec-fetch-dest');
+        const accepte = c.req.header('accept') ?? '';
+        if (c.req.method === 'GET' && (!destination || destination === 'document') && (accepte === '' || accepte.includes('text/html'))) {
+            c.var.session.put('url_voulue', url.pathname + url.search);
+        }
         return c.redirect('/login');
     }
     await next();

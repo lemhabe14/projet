@@ -6,12 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', __('Accueil')) · {{ __(config('app.name')) }}</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 @auth
     <div class="app">
-        <aside class="menu">
-            <a class="logo" href="{{ route('dashboard') }}">{{ __(config('app.name')) }}</a>
+        <aside class="menu" id="menu">
+            <div class="menu-haut">
+                <a class="logo" href="{{ route('dashboard') }}">{{ __(config('app.name')) }}</a>
+                {{-- Sur téléphone : bouton qui ouvre et ferme le menu --}}
+                <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-contenu">
+                    <span class="icone" aria-hidden="true">☰</span> @yield('title', __('Menu'))
+                </button>
+            </div>
+            <div class="menu-contenu" id="menu-contenu">
             <nav>
                 <a href="{{ route('dashboard') }}" @class(['actif' => request()->routeIs('dashboard')])>{{ __('Tableau de bord') }}</a>
                 <a href="{{ route('caisse') }}" @class(['actif' => request()->routeIs('caisse')])>{{ __('Caisse') }}</a>
@@ -32,6 +40,7 @@
                     <button type="submit">{{ __('Déconnexion') }}</button>
                 </form>
             </div>
+            </div>
         </aside>
 
         <main class="contenu">
@@ -50,6 +59,23 @@
         <div class="langues-invite">@include('layouts._langues')</div>
         @yield('content')
     </main>
+@endauth
+@auth
+<script>
+    // Ouvre / ferme le menu sur téléphone (le bouton n'est visible que sur petit écran)
+    (function () {
+        var menu = document.getElementById('menu');
+        var bouton = menu && menu.querySelector('.menu-bouton');
+        if (!bouton) return;
+        function basculer(ouvrir) {
+            menu.classList.toggle('ouvert', ouvrir);
+            bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+            bouton.querySelector('.icone').textContent = ouvrir ? '✕' : '☰';
+        }
+        bouton.addEventListener('click', function () { basculer(!menu.classList.contains('ouvert')); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') basculer(false); });
+    })();
+</script>
 @endauth
 @stack('scripts')
 </body>

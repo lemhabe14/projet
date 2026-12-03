@@ -423,5 +423,6 @@
     "← Retour au stock": "→ العودة إلى المخزون",
     "← Retour aux commandes": "→ العودة إلى الطلبيات",
     "Page introuvable.": "الصفحة غير موجودة.",
-    "Trop de tentatives. Réessayez dans :secondes secondes.": "محاولات كثيرة. أعد المحاولة بعد :secondes ثانية."
+    "Trop de tentatives. Réessayez dans :secondes secondes.": "محاولات كثيرة. أعد المحاولة بعد :secondes ثانية.",
+    "Menu": "القائمة"
 }

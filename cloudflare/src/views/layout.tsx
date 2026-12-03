@@ -41,6 +41,20 @@ export function Langues({ c }: { c: Context<Env> }) {
     );
 }
 
+/** Ouvre / ferme le menu sur téléphone (le bouton n'est visible que sur petit écran). */
+const SCRIPT_MENU = `(function () {
+    var menu = document.getElementById('menu');
+    var bouton = menu && menu.querySelector('.menu-bouton');
+    if (!bouton) return;
+    function basculer(ouvrir) {
+        menu.classList.toggle('ouvert', ouvrir);
+        bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+        bouton.querySelector('.icone').textContent = ouvrir ? '✕' : '☰';
+    }
+    bouton.addEventListener('click', function () { basculer(!menu.classList.contains('ouvert')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') basculer(false); });
+})();`;
+
 type Props = {
     c: Context<Env>;
     /** Titre de l'onglet (déjà traduit) */
@@ -69,26 +83,42 @@ export function Layout({ c, titre, children, script }: Props) {
                     <meta name="viewport" content="width=device-width, initial-scale=1" />
                     <title>{`${titre ?? t('Accueil')} · ${t('Boulangerie ERP')}`}</title>
                     <link rel="stylesheet" href="/css/app.css" />
+                    <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />
                 </head>
                 <body>
                     {user ? (
                         <div class="app">
-                            <aside class="menu">
-                                <a class="logo" href="/">
-                                    {t('Boulangerie ERP')}
-                                </a>
-                                <nav>
-                                    {MENU.map(([adresse, libelle, prefixes]) => (
-                                        <a href={adresse} class={actif(adresse, prefixes) ? 'actif' : undefined}>
-                                            {t(libelle)}
-                                        </a>
-                                    ))}
-                                </nav>
-                                <div class="bas">
-                                    <Langues c={c} />
-                                    <form method="post" action="/logout">
-                                        {user.name} · <button type="submit">{t('Déconnexion')}</button>
-                                    </form>
+                            <aside class="menu" id="menu">
+                                <div class="menu-haut">
+                                    <a class="logo" href="/">
+                                        {t('Boulangerie ERP')}
+                                    </a>
+                                    {/* Sur téléphone : bouton qui ouvre et ferme le menu */}
+                                    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-contenu">
+                                        <span class="icone" aria-hidden="true">
+                                            ☰
+                                        </span>{' '}
+                                        {t(MENU.find(([a, , p]) => actif(a, p))?.[1] ?? 'Menu')}
+                                    </button>
+                                </div>
+                                <div class="menu-contenu" id="menu-contenu">
+                                    <nav>
+                                        {MENU.map(([adresse, libelle, prefixes]) => (
+                                            <a
+                                                href={adresse}
+                                                class={actif(adresse, prefixes) ? 'actif' : undefined}
+                                                aria-current={actif(adresse, prefixes) ? 'page' : undefined}
+                                            >
+                                                {t(libelle)}
+                                            </a>
+                                        ))}
+                                    </nav>
+                                    <div class="bas">
+                                        <Langues c={c} />
+                                        <form method="post" action="/logout">
+                                            {user.name} · <button type="submit">{t('Déconnexion')}</button>
+                                        </form>
+                                    </div>
                                 </div>
                             </aside>
                             <main class="contenu">
@@ -105,6 +135,7 @@ export function Layout({ c, titre, children, script }: Props) {
                             {children}
                         </main>
                     )}
+                    {user && <script dangerouslySetInnerHTML={{ __html: SCRIPT_MENU }} />}
                     {script && <script dangerouslySetInnerHTML={{ __html: script }} />}
                 </body>
             </html>

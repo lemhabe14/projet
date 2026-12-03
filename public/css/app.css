@@ -27,6 +27,9 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .menu nav a.actif { background: var(--brun-fonce); color: #fff; font-weight: 600; border-inline-start: 4px solid #f2c48d; padding-inline-start: 16px; }
 .menu .bas { margin-top: auto; padding: 16px 20px; font-size: .9rem; color: #f5e9dc; border-top: 1px solid rgba(255,255,255,.15); }
 .menu .bas button { background: none; border: 0; padding: 0; color: #fff; text-decoration: underline; cursor: pointer; font: inherit; }
+/* Menu : sur ordinateur, colonne à gauche ; sur téléphone, barre en haut avec un bouton « ☰ » */
+.menu-contenu { flex: 1; display: flex; flex-direction: column; }
+.menu-bouton { display: none; }
 .contenu { flex: 1; padding: 24px 32px; min-width: 0; }
 .entete { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
 .entete p { margin: 0; color: var(--texte-2); }
@@ -132,8 +135,16 @@ textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbbfae; border-rad
 
 @media (max-width: 900px) {
     .app { flex-direction: column; }
-    .menu { width: auto; }
-    .menu nav { display: flex; flex-wrap: wrap; }
+    .menu { width: auto; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+    .menu-haut { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-inline-end: 12px; }
+    .menu .logo { padding: 14px 16px; }
+    .menu-bouton { display: inline-flex; align-items: center; gap: 8px; max-width: 60%; padding: 9px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; background: var(--brun-fonce); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    .menu-bouton .icone { font-size: 1.2rem; line-height: 1; }
+    /* Menu fermé par défaut (si JavaScript est actif), ouvert avec le bouton */
+    .js .menu:not(.ouvert) .menu-contenu { display: none; }
+    .menu-contenu { max-height: calc(100vh - 56px); overflow-y: auto; }
+    .menu nav a { padding: 14px 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 1.05rem; }
+    .menu .bas { padding: 14px 20px; }
     .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .g-2, .caisse { grid-template-columns: 1fr; }
     .contenu { padding: 16px; }

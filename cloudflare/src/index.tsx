@@ -10,6 +10,7 @@ import { authentifie, sessionMiddleware } from './lib/session';
 import { refuser, urlPrecedente } from './lib/formulaire';
 import { ErreurValidation } from './lib/modeles';
 import { HTTPException } from 'hono/http-exception';
+import { Layout } from './views/layout';
 
 import auth from './routes/auth';
 import dashboard from './routes/dashboard';
@@ -66,7 +67,22 @@ app.route('/', achats);
 app.route('/', fournisseurs);
 app.route('/', depenses);
 
-app.notFound((c) => c.text(c.var.t ? c.var.t('Page introuvable.') : 'Page introuvable.', 404));
+app.notFound((c) => {
+    const t = c.var.t;
+    // Fichier introuvable, ou erreur avant le chargement de la session : réponse courte
+    if (!t || !c.var.session || /\.[a-z0-9]{2,5}$/i.test(new URL(c.req.url).pathname)) return c.text('Page introuvable.', 404);
+    return c.html(
+        <Layout c={c} titre={t('Page introuvable.')}>
+            <div class="card">
+                <h1>{t('Page introuvable.')}</h1>
+                <p>
+                    <a href={c.var.user ? '/' : '/login'}>{c.var.user ? t('Tableau de bord') : t('Se connecter')}</a>
+                </p>
+            </div>
+        </Layout>,
+        404,
+    );
+});
 
 app.onError((err, c) => {
     // Erreur de saisie détectée dans le code métier : retour au formulaire avec le message
