@@ -14,10 +14,10 @@ ERP **simple** pour gérer une boulangerie : seulement ce qui sert vraiment au q
 8. **Tableau de bord** : chiffre d'affaires jour / semaine / mois, bénéfice simple, meilleures ventes, pertes.
 9. **Utilisateurs** : 2 rôles, Gérant (tout) et Caissier (caisse uniquement).
 
-## À décider
+## Plus tard (version 2)
 
-- Clients à crédit (livraison aux boutiques et restaurants).
-- Fiches recettes et coût de revient : plutôt pour une version 2.
+- Clients à crédit (livraison aux boutiques et restaurants, payée plus tard).
+- Fiches recettes et coût de revient.
 
 ## Hors périmètre
 
