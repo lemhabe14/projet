@@ -57,9 +57,14 @@ app.get('/produits', async (c) => {
                     <h1>{t('Produits')}</h1>
                     <p>{t(":nombre produit(s). Les produits inactifs n'apparaissent pas à la caisse.", { nombre: produits.length })}</p>
                 </div>
-                <a href="/produits/create" class="btn">
-                    + {t('Nouveau produit')}
-                </a>
+                <div class="inline">
+                    <a href="/categories" class="btn btn-2">
+                        {t('Catégories')}
+                    </a>
+                    <a href="/produits/create" class="btn">
+                        + {t('Nouveau produit')}
+                    </a>
+                </div>
             </div>
 
             <div class="card">

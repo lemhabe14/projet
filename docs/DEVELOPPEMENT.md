@@ -8,10 +8,10 @@ Application Cloudflare Workers + Hono + D1. Les pages sont générées côté se
 |---|---|
 | `src/index.tsx` | Point d'entrée : `_method`, CSRF, langue, session, comptage des visites, connexion, montage des modules. |
 | `src/routes/<module>.tsx` | Un module = un `new Hono<Env>()` exporté par défaut, avec ses routes et ses pages. |
-| `src/views/layout.tsx` | `page(c, titre, contenu, script?)`, `<Erreur c champ>`, `<Methode m="DELETE"/>`, `js(valeur)` ; menu téléphone et listes en cartes sur petit écran. |
+| `src/views/layout.tsx` | `page(c, titre, contenu, script?)`, `<Erreur c champ>`, `<Methode m="DELETE"/>`, `js(valeur)` ; en-tête avec les onglets (liste ONGLETS) et listes en cartes sur petit écran. |
 | `src/lib/formulaire.ts` | `lireFormulaire(c)`, `valider(c, saisie, regles)`, `refuser(c, errors, saisie)`, `retour(c, {succes})`, `rediriger(c, url, succes)`, `old(c, cle, defaut)`, `erreur(c, cle)`, `lire(obj, 'a.b.0')` |
 | `src/lib/format.ts` | `mru(n, locale)`, `qte(n, locale)`, `nombre(txt, locale)`, `format(d, 'd/m/Y H:i')`, `isoFormat(d, 'dddd D MMMM YYYY', locale)`, `aujourdhui(decalage)`, `ajouterJours`, `maintenant()`, `moisCourant(decalage)`, `bornesMois('2026-12')`, `arrondi3` |
-| `src/lib/modeles.ts` | Constantes et règles métier : modes de paiement, statuts de commande, types de mouvement, catégories de dépense, unités, `mouvementStock()`, `encaisserCommande()`, `resteDuTotal()`, `ErreurValidation`… |
+| `src/lib/modeles.ts` | Constantes et règles métier : modes de paiement, statuts de commande, types de mouvement, catégories de dépense, unités, `mouvementStock()`, `resteDuTotal()`, `ErreurValidation`… |
 | `src/lib/i18n.ts` | Traductions : `c.var.t('Texte français', { param })` ; `c.var.locale` vaut `'fr'` ou `'ar'` |
 | `src/lib/session.ts` | Sessions en base D1, messages flash, `authentifie` |
 | `src/lib/visites.ts` | Comptage des visites (table `visits`) |

@@ -212,7 +212,7 @@ function formulaire(c: Context<Env>, matiere: Matiere | null) {
                         placeholder={t('Exemple : 50')}
                     />
                     <div class="muted" style="font-size: .9rem; margin-top: 4px;">
-                        {t("Quand le stock descend à ce niveau, une alerte s'affiche sur le tableau de bord.")}
+                        {t("Quand le stock descend à ce niveau, la matière est marquée « Stock bas ».")}
                     </div>
                     <Erreur c={c} champ="seuil_alerte" />
 

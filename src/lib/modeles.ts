@@ -1,8 +1,8 @@
-// Constantes et règles métier partagées (équivalents des modèles Laravel : Vente, Commande, Matiere…).
+// Constantes et règles métier partagées (ventes, stock, achats, dépenses).
 import type { Context } from 'hono';
 import type { Env } from '../types';
-import type { Traduire, Locale } from './i18n';
-import { arrondi3, aujourdhui, isoFormat, maintenant, qte } from './format';
+import type { Traduire } from './i18n';
+import { arrondi3, maintenant, qte } from './format';
 
 // ---------- Erreur de validation lancée depuis le code métier ----------
 
@@ -29,65 +29,6 @@ export const MODES_PAIEMENT: Record<string, string> = {
 };
 
 export const libelleMode = (mode: string, t: Traduire) => t(MODES_PAIEMENT[mode] ?? mode);
-
-// ---------- Commandes ----------
-
-export const STATUTS_COMMANDE: Record<string, string> = {
-    a_preparer: 'À préparer',
-    prete: 'Prête',
-    retiree: 'Retirée',
-    annulee: 'Annulée',
-};
-
-export const libelleStatut = (statut: string, t: Traduire) => t(STATUTS_COMMANDE[statut] ?? statut);
-
-/** Commande pas encore retirée ni annulée. */
-export const estEnCours = (statut: string) => statut === 'a_preparer' || statut === 'prete';
-
-/** « Aujourd'hui », « Demain », « En retard » ou la date courte (« Ven. 5 déc. »). */
-export function quand(cmd: { date_retrait: string; statut: string }, t: Traduire, locale: Locale): string {
-    const auj = aujourdhui();
-    if (estEnCours(cmd.statut) && cmd.date_retrait < auj) return t('En retard');
-    if (cmd.date_retrait === auj) return t("Aujourd'hui");
-    if (cmd.date_retrait === aujourdhui(1)) return t('Demain');
-    const s = isoFormat(cmd.date_retrait, 'ddd D MMM', locale);
-    return s.charAt(0).toUpperCase() + s.slice(1);
-}
-
-/** Total déjà payé pour une commande (acompte + solde, enregistrés comme ventes). */
-export async function payeCommande(db: D1Database, commandeId: number): Promise<number> {
-    const r = await db.prepare('SELECT COALESCE(SUM(total), 0) AS s FROM ventes WHERE commande_id = ?').bind(commandeId).first<{ s: number }>();
-    return r?.s ?? 0;
-}
-
-/**
- * Encaisse un montant pour une commande : enregistré comme une vente (une ligne),
- * il compte dans le chiffre d'affaires et la clôture de caisse du jour.
- * libelle : « Acompte » ou « Solde » (texte enregistré en français).
- */
-export async function encaisserCommande(
-    db: D1Database,
-    cmd: { id: number; client: string },
-    montant: number,
-    mode: string,
-    userId: number | null,
-    libelle: string,
-): Promise<number> {
-    const now = maintenant();
-    const vente = await db
-        .prepare(
-            'INSERT INTO ventes (user_id, commande_id, total, mode_paiement, montant_recu, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id',
-        )
-        .bind(userId, cmd.id, montant, mode, mode === 'especes' ? montant : null, now, now)
-        .first<{ id: number }>();
-    await db
-        .prepare(
-            'INSERT INTO vente_lignes (vente_id, produit_id, nom, prix_unitaire, quantite, total, created_at, updated_at) VALUES (?, NULL, ?, ?, 1, ?, ?, ?)',
-        )
-        .bind(vente!.id, `${libelle} commande n° ${cmd.id} – ${cmd.client}`, montant, montant, now, now)
-        .run();
-    return vente!.id;
-}
 
 // ---------- Stock des matières premières ----------
 

@@ -19,18 +19,20 @@ h1 { font-size: 1.6rem; margin: 0 0 4px; }
 h2 { font-size: 1.1rem; margin: 0 0 12px; }
 
 /* ---------- Mise en page ---------- */
-.app { display: flex; min-height: 100vh; }
-.menu { width: 220px; flex-shrink: 0; background: var(--brun); color: #fff; display: flex; flex-direction: column; }
-.menu .logo { padding: 20px; font-weight: 700; font-size: 1.15rem; color: #fff; text-decoration: none; }
-.menu nav a { display: block; padding: 11px 20px; color: #f5e9dc; text-decoration: none; }
-.menu nav a:hover { background: var(--brun-fonce); color: #fff; }
-.menu nav a.actif { background: var(--brun-fonce); color: #fff; font-weight: 600; border-inline-start: 4px solid #f2c48d; padding-inline-start: 16px; }
-.menu .bas { margin-top: auto; padding: 16px 20px; font-size: .9rem; color: #f5e9dc; border-top: 1px solid rgba(255,255,255,.15); }
-.menu .bas button { background: none; border: 0; padding: 0; color: #fff; text-decoration: underline; cursor: pointer; font: inherit; }
-/* Menu : sur ordinateur, colonne à gauche ; sur téléphone, barre en haut avec un bouton « ☰ » */
-.menu-contenu { flex: 1; display: flex; flex-direction: column; }
-.menu-bouton { display: none; }
-.contenu { flex: 1; padding: 24px 32px; min-width: 0; }
+.app { min-height: 100vh; }
+/* En-tête : nom, langue et déconnexion, puis les onglets (Caisse · Produits · Stock…) */
+.entete-app { background: var(--brun); color: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.barre-haut { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 10px 24px 6px; }
+.logo { font-weight: 700; font-size: 1.15rem; color: #fff; text-decoration: none; }
+.compte { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; font-size: .9rem; color: #f5e9dc; }
+.compte .langues { margin: 0; }
+.compte form { margin: 0; }
+.compte button { background: none; border: 0; padding: 0; color: #fff; text-decoration: underline; cursor: pointer; font: inherit; }
+.onglets { display: flex; gap: 4px; padding: 4px 16px 0; overflow-x: auto; }
+.onglets a { padding: 10px 18px; color: #f5e9dc; text-decoration: none; font-weight: 600; white-space: nowrap; border-radius: 8px 8px 0 0; }
+.onglets a:hover { background: var(--brun-fonce); color: #fff; }
+.onglets a.actif { background: var(--fond); color: var(--brun-fonce); }
+.contenu { padding: 24px 32px; max-width: 1280px; margin: 0 auto; }
 .entete { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
 .entete p { margin: 0; color: var(--texte-2); }
 .invite { max-width: 400px; margin: 80px auto; padding: 0 16px; }
@@ -76,36 +78,22 @@ tr:last-child td { border-bottom: 0; }
 .flash.alerte { background: #fff3e0; color: #6b3a00; border-color: #f3d1a2; }
 .flash.alerte a { color: #6b3a00; font-weight: 600; }
 
-/* Saisie de la production */
+/* Tableaux de saisie (lignes d'un achat) */
 .saisie td { padding: 6px 8px; }
-.saisie .groupe td { background: #f6efe6; font-weight: 600; font-size: .85rem; color: var(--texte-2); padding: 6px 8px; }
 input.qte-saisie { width: 80px; text-align: end; padding: 6px 8px; }
 
-/* ---------- Tableau de bord ---------- */
+/* ---------- Tuiles (chiffres clés) ---------- */
 .tuile .label { color: var(--texte-2); font-size: .9rem; }
 .tuile .valeur { font-size: 1.7rem; font-weight: 650; margin-top: 6px; }
 .tuile .detail { color: var(--texte-2); font-size: .85rem; margin-top: 4px; }
 
-/* Graphique en colonnes : 7 derniers jours */
-.colonnes { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 200px; align-items: end; border-bottom: 1px solid var(--grille); }
-.colonne { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; cursor: default; }
-.colonne .barre { width: 100%; max-width: 24px; background: var(--barre); border-radius: 4px 4px 0 0; min-height: 0; }
-.colonne:hover .barre, .colonne:focus .barre { filter: brightness(.88); }
-.colonne .bulle { display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--texte); color: #fff; padding: 6px 10px; border-radius: 6px; font-size: .85rem; white-space: nowrap; z-index: 2; pointer-events: none; }
-.colonne:hover .bulle, .colonne:focus .bulle { display: block; }
-.colonne .bulle-ancre { position: absolute; left: 0; right: 0; bottom: 0; }
-.jours { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; margin-top: 6px; font-size: .8rem; color: var(--texte-2); text-align: center; }
-.max-label { font-size: .8rem; color: var(--texte-2); margin-bottom: 4px; }
-
-/* Barres horizontales : meilleures ventes, modes de paiement */
+/* Barres horizontales : dépenses par catégorie */
 .hbarres { list-style: none; margin: 0; padding: 0; }
 .hbarres li { display: grid; grid-template-columns: 140px 1fr; gap: 10px; align-items: center; padding: 6px 0; }
 .hbarres .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hbarres .piste { display: flex; align-items: center; gap: 8px; }
 .hbarres .barre { height: 16px; background: var(--barre); border-start-end-radius: 4px; border-end-end-radius: 4px; min-width: 2px; }
 .hbarres .val { font-size: .85rem; color: var(--texte-2); white-space: nowrap; }
-
-details.tableau summary { cursor: pointer; color: var(--texte-2); font-size: .85rem; margin-top: 12px; }
 
 /* ---------- Caisse ---------- */
 .caisse { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
@@ -136,23 +124,10 @@ textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbbfae; border-rad
 .ticket .sep { border-top: 1px dashed #999; margin: 8px 0; }
 
 @media (max-width: 900px) {
-    .app { flex-direction: column; }
-    .menu { width: auto; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
-    .menu-haut { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-inline-end: 12px; }
-    .menu .logo { padding: 14px 16px; }
-    .menu-bouton { display: inline-flex; align-items: center; gap: 8px; max-width: 60%; padding: 9px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; background: var(--brun-fonce); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-    .menu-bouton .icone { font-size: 1.2rem; line-height: 1; }
-    /* Menu fermé par défaut (si JavaScript est actif), ouvert avec le bouton */
-    .js .menu:not(.ouvert) .menu-contenu { display: none; }
-    .menu-contenu { max-height: calc(100vh - 56px); overflow-y: auto; }
-    .menu nav a { padding: 14px 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 1.05rem; }
-    .menu .bas { padding: 14px 20px; }
     /* Tableaux larges : ils défilent de côté dans leur carte, la page garde la largeur de l'écran */
     .card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     th, td { padding: 8px 6px; }
     input.qte-saisie { width: 64px; padding: 6px; }
-    /* Saisie de la production : la colonne « Produit » reste visible pendant le défilement */
-    .saisie tr:not(.groupe) > :first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface); min-width: 100px; }
     .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .g-2, .g-2-1, .caisse { grid-template-columns: minmax(0, 1fr); }
     h1 { font-size: 1.35rem; }
@@ -160,6 +135,9 @@ textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbbfae; border-rad
     table { font-size: .92rem; }
     .tuile .valeur { font-size: 1.3rem; }
     .contenu { padding: 16px; }
+    .barre-haut { padding: 10px 14px 6px; }
+    .onglets { padding: 4px 8px 0; }
+    .onglets a { padding: 10px 12px; }
 }
 
 /* Listes sur téléphone : une petite carte par ligne, chaque valeur avec le titre de sa colonne */
@@ -183,19 +161,11 @@ textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbbfae; border-rad
     form.inline > input, form.inline > select { flex: 1 1 140px; min-width: 0; }
 }
 
-/* Production sur téléphone : le nom du produit sur toute la largeur, puis les chiffres sur deux lignes de trois */
+/* Onglets sur téléphone : trois par ligne, en-tête non fixe pour garder de la place */
 @media (max-width: 700px) {
-    .production thead { display: none; }
-    .production, .production tbody { display: block; }
-    .production tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; align-items: end; padding: 10px 0; border-bottom: 1px solid var(--grille); }
-    .production tr.groupe { display: block; padding: 0; border: 0; }
-    .production td { display: block; padding: 0; border: 0; text-align: start; position: static !important; min-width: 0 !important; }
-    .production tr.groupe td { padding: 6px 8px; }
-    .production tr:not(.groupe) > td:first-child { grid-column: 1 / -1; background: none; }
-    .production td[data-label]::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 600; color: var(--texte-2); margin-bottom: 3px; }
-    .production tr:not(.groupe) > td:first-child::before { content: none; }
-    .production input.qte-saisie { width: 100%; }
-    .production td.muted { padding: 7px 0; }
+    .entete-app { position: static; }
+    .onglets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px 8px 8px; overflow: visible; }
+    .onglets a { text-align: center; padding: 9px 4px; border-radius: 8px; }
 }
 
 /* Lignes d'un achat sur téléphone : chaque ligne devient un petit bloc avec ses libellés */
@@ -211,7 +181,7 @@ textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbbfae; border-rad
 }
 
 @media print {
-    .menu, .no-print { display: none !important; }
+    .entete-app, .no-print { display: none !important; }
     .contenu { padding: 0; }
     body { background: #fff; }
     .card { border: 0; padding: 0; }

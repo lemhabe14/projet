@@ -30,7 +30,7 @@ app.get('/depenses', async (c) => {
     const locale = c.var.locale;
     const brut = (c.req.query('mois') ?? '').trim();
     const v = await valider(c, { mois: brut === '' ? null : brut }, { mois: 'nullable|date_format:Y-m' });
-    if (!v.ok) return refuser(c, v.errors, c.req.query(), '/');
+    if (!v.ok) return refuser(c, v.errors, c.req.query(), '/depenses');
 
     const mois = brut !== '' ? brut : moisCourant();
     const { debut, fin } = bornesMois(mois);

@@ -272,7 +272,6 @@
     "Reçu": "المستلم",
     "Rendu": "الباقي",
     "Merci et à bientôt !": "شكرًا وإلى اللقاء!",
-    "Annuler la vente n° :id (:total) ? Elle sera supprimée des ventes et du tableau de bord.": "إلغاء البيع رقم :id (:total)؟ سيُحذف من المبيعات ومن لوحة التحكم.",
     "Annuler cette vente": "إلغاء هذا البيع",
     ":nombre produit(s). Les produits inactifs n'apparaissent pas à la caisse.": ":nombre منتج. المنتجات غير النشطة لا تظهر في الصندوق.",
     "Nouveau produit": "منتج جديد",
@@ -380,7 +379,6 @@
     "Produit": "المنتج",
     "Produit − vendu − invendus − pertes. Si ce n'est pas 0, une partie n'est pas expliquée.": "المنتَج − المباع − غير المباع − الخسائر. إذا لم تكن النتيجة 0، فهناك جزء غير مفسَّر.",
     "Prévu": "المتوقع",
-    "Quand le stock descend à ce niveau, une alerte s'affiche sur le tableau de bord.": "عندما ينخفض المخزون إلى هذا المستوى، يظهر تنبيه في لوحة القيادة.",
     "Quantité (:unite)": "الكمية (:unite)",
     "Quantité comptée (:unite)": "الكمية المعدودة (:unite)",
     "Quantité de :matiere en :unite": "كمية :matiere بـ :unite",
@@ -424,5 +422,7 @@
     "← Retour aux commandes": "→ العودة إلى الطلبيات",
     "Page introuvable.": "الصفحة غير موجودة.",
     "Trop de tentatives. Réessayez dans :secondes secondes.": "محاولات كثيرة. أعد المحاولة بعد :secondes ثانية.",
-    "Menu": "القائمة"
+    "Menu": "القائمة",
+    "Quand le stock descend à ce niveau, la matière est marquée « Stock bas ».": "عندما ينخفض المخزون إلى هذا المستوى، تُعلَّم المادة بـ « مخزون منخفض ».",
+    "Annuler la vente n° :id (:total) ? Elle sera supprimée des ventes.": "إلغاء البيع رقم :id (:total)؟ سيُحذف من المبيعات."
 }

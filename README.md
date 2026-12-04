@@ -11,7 +11,7 @@ Lien en ligne : https://boulangerie-erp.appartements-erp.workers.dev
 | Interface | HTML + CSS (`public/css/app.css`) + un peu de JavaScript, en français et en arabe |
 | Connexion | Session en base D1 (cookie HttpOnly), mots de passe hachés en PBKDF2-SHA256 |
 
-Modules : tableau de bord, caisse et ticket, ventes et clôture, commandes clients, production du jour, stock des matières premières, achats et fournisseurs, dépenses, produits et catégories. Tous les comptes ont accès à tout (pas de rôles). Le détail est dans [docs/fonctionnalites.md](docs/fonctionnalites.md).
+Une seule fenêtre avec des onglets en haut : **Caisse · Produits · Stock · Ventes · Achats · Dépenses**. Tous les comptes ont accès à tout (pas de rôles). Le détail est dans [docs/fonctionnalites.md](docs/fonctionnalites.md).
 
 ## Installation (Windows, PowerShell, dans ce dossier)
 
@@ -97,8 +97,8 @@ Lien « Français · العربية » dans le menu et sur la page de connexion.
 
 ```
 src/index.tsx        point d'entrée (session, langue, protection CSRF, modules)
-src/routes/          un fichier par module (routes + pages)
-src/views/           mise en page commune et vues des commandes
+src/routes/          un fichier par onglet (routes + pages)
+src/views/           mise en page commune (en-tête et onglets)
 src/lib/             formulaires et validation, formats, règles métier, session, visites
 src/lang/            traductions arabes et messages de validation
 public/              fichiers statiques (CSS, robots.txt)

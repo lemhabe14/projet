@@ -230,7 +230,7 @@ app.get('/ventes/:id{[0-9]+}', async (c) => {
                 action={`/ventes/${vente.id}`}
                 class="mt no-print"
                 onsubmit={`return confirm(${js(
-                    t('Annuler la vente n° :id (:total) ? Elle sera supprimée des ventes et du tableau de bord.', {
+                    t('Annuler la vente n° :id (:total) ? Elle sera supprimée des ventes.', {
                         id: vente.id,
                         total: mru(vente.total, locale),
                     }),

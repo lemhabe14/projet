@@ -24,6 +24,9 @@ app.get('/categories', async (c) => {
                 <div>
                     <h1>{t('Catégories')}</h1>
                     <p>{t('Pains, viennoiseries, gâteaux… pour ranger les produits.')}</p>
+                    <p>
+                        <a href="/produits">{t('← Retour aux produits')}</a>
+                    </p>
                 </div>
             </div>
 

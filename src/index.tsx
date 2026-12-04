@@ -14,14 +14,11 @@ import { Layout } from './views/layout';
 import { compterVisites } from './lib/visites';
 
 import auth from './routes/auth';
-import dashboard from './routes/dashboard';
 import caisse from './routes/caisse';
 import ventes from './routes/ventes';
 import produits from './routes/produits';
 import categories from './routes/categories';
-import production from './routes/production';
 import stock from './routes/stock';
-import commandes from './routes/commandes';
 import achats from './routes/achats';
 import fournisseurs from './routes/fournisseurs';
 import depenses from './routes/depenses';
@@ -59,14 +56,13 @@ app.route('/', auth);
 
 // Tout le reste demande d'être connecté
 app.use('*', authentifie);
-app.route('/', dashboard);
+// Accueil : la caisse
+app.get('/', (c) => c.redirect('/caisse'));
 app.route('/', caisse);
 app.route('/', ventes);
 app.route('/', produits);
 app.route('/', categories);
-app.route('/', production);
 app.route('/', stock);
-app.route('/', commandes);
 app.route('/', achats);
 app.route('/', fournisseurs);
 app.route('/', depenses);
@@ -80,7 +76,7 @@ app.notFound((c) => {
             <div class="card">
                 <h1>{t('Page introuvable.')}</h1>
                 <p>
-                    <a href={c.var.user ? '/' : '/login'}>{c.var.user ? t('Tableau de bord') : t('Se connecter')}</a>
+                    <a href={c.var.user ? '/' : '/login'}>{c.var.user ? t('Caisse') : t('Se connecter')}</a>
                 </p>
             </div>
         </Layout>,

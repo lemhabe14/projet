@@ -7,18 +7,14 @@ import type { Env } from '../types';
 import { LANGUES, type Locale } from '../lib/i18n';
 import { erreur } from '../lib/formulaire';
 
-const MENU: [string, string, string[]][] = [
-    // [adresse, libellé, préfixes qui rendent le lien actif]
-    ['/', 'Tableau de bord', []],
+/** Onglets en haut de la page : [adresse, libellé, préfixes qui rendent l'onglet actif] */
+const ONGLETS: [string, string, string[]][] = [
     ['/caisse', 'Caisse', ['/caisse']],
-    ['/ventes', 'Ventes', ['/ventes']],
-    ['/commandes', 'Commandes', ['/commandes']],
-    ['/production', 'Production', ['/production']],
+    ['/produits', 'Produits', ['/produits', '/categories']],
     ['/stock', 'Stock', ['/stock']],
+    ['/ventes', 'Ventes', ['/ventes']],
     ['/achats', 'Achats', ['/achats', '/fournisseurs']],
     ['/depenses', 'Dépenses', ['/depenses']],
-    ['/produits', 'Produits', ['/produits']],
-    ['/categories', 'Catégories', ['/categories']],
 ];
 
 export function Langues({ c }: { c: Context<Env> }) {
@@ -44,7 +40,7 @@ export function Langues({ c }: { c: Context<Env> }) {
 /**
  * Sur téléphone, les listes s'affichent ligne par ligne (une petite carte par ligne) :
  * chaque cellule reçoit le titre de sa colonne (data-label), affiché par le CSS (table.empilable).
- * Les tableaux de saisie (production, lignes d'achat) et le ticket gardent leur forme.
+ * Les lignes d'un achat et le ticket gardent leur forme.
  */
 const SCRIPT_TABLEAUX = `(function () {
     document.querySelectorAll('main table').forEach(function (table) {
@@ -55,7 +51,7 @@ const SCRIPT_TABLEAUX = `(function () {
             return;
         }
         var titres = Array.prototype.slice.call(table.tHead.rows[0].cells);
-        // Les tableaux de saisie (production) gardent leurs colonnes : ils reçoivent seulement les titres
+        // Les tableaux de saisie gardent leurs colonnes : ils reçoivent seulement les titres
         if (!table.classList.contains('saisie')) table.classList.add('empilable');
         var lignes = [];
         Array.prototype.forEach.call(table.tBodies, function (corps) { lignes = lignes.concat(Array.prototype.slice.call(corps.rows)); });
@@ -70,21 +66,6 @@ const SCRIPT_TABLEAUX = `(function () {
         });
     });
 })();`;
-
-/** Ouvre / ferme le menu sur téléphone (le bouton n'est visible que sur petit écran). */
-const SCRIPT_MENU = `(function () {
-    var menu = document.getElementById('menu');
-    var bouton = menu && menu.querySelector('.menu-bouton');
-    if (!bouton) return;
-    function basculer(ouvrir) {
-        menu.classList.toggle('ouvert', ouvrir);
-        bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
-        bouton.querySelector('.icone').textContent = ouvrir ? '✕' : '☰';
-    }
-    bouton.addEventListener('click', function () { basculer(!menu.classList.contains('ouvert')); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') basculer(false); });
-})();
-${SCRIPT_TABLEAUX}`;
 
 type Props = {
     c: Context<Env>;
@@ -102,8 +83,7 @@ export function Layout({ c, titre, children, script }: Props) {
     const chemin = new URL(c.req.url).pathname;
     const succes = c.var.session.lireFlash<string>('succes');
     const echec = c.var.session.lireFlash<string>('erreur');
-    const actif = (adresse: string, prefixes: string[]) =>
-        adresse === '/' ? chemin === '/' : prefixes.some((p) => chemin === p || chemin.startsWith(p + '/'));
+    const actif = (prefixes: string[]) => prefixes.some((p) => chemin === p || chemin.startsWith(p + '/'));
 
     return (
         <>
@@ -114,44 +94,30 @@ export function Layout({ c, titre, children, script }: Props) {
                     <meta name="viewport" content="width=device-width, initial-scale=1" />
                     <title>{`${titre ?? t('Accueil')} · ${t('Boulangerie Aacloud')}`}</title>
                     <link rel="stylesheet" href="/css/app.css" />
-                    <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />
                 </head>
                 <body>
                     {user ? (
                         <div class="app">
-                            <aside class="menu" id="menu">
-                                <div class="menu-haut">
-                                    <a class="logo" href="/">
+                            <header class="entete-app">
+                                <div class="barre-haut">
+                                    <a class="logo" href="/caisse">
                                         {t('Boulangerie Aacloud')}
                                     </a>
-                                    {/* Sur téléphone : bouton qui ouvre et ferme le menu */}
-                                    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-contenu">
-                                        <span class="icone" aria-hidden="true">
-                                            ☰
-                                        </span>{' '}
-                                        {t(MENU.find(([a, , p]) => actif(a, p))?.[1] ?? 'Menu')}
-                                    </button>
-                                </div>
-                                <div class="menu-contenu" id="menu-contenu">
-                                    <nav>
-                                        {MENU.map(([adresse, libelle, prefixes]) => (
-                                            <a
-                                                href={adresse}
-                                                class={actif(adresse, prefixes) ? 'actif' : undefined}
-                                                aria-current={actif(adresse, prefixes) ? 'page' : undefined}
-                                            >
-                                                {t(libelle)}
-                                            </a>
-                                        ))}
-                                    </nav>
-                                    <div class="bas">
+                                    <div class="compte">
                                         <Langues c={c} />
                                         <form method="post" action="/logout">
                                             {user.name} · <button type="submit">{t('Déconnexion')}</button>
                                         </form>
                                     </div>
                                 </div>
-                            </aside>
+                                <nav class="onglets" aria-label={t('Menu')}>
+                                    {ONGLETS.map(([adresse, libelle, prefixes]) => (
+                                        <a href={adresse} class={actif(prefixes) ? 'actif' : undefined} aria-current={actif(prefixes) ? 'page' : undefined}>
+                                            {t(libelle)}
+                                        </a>
+                                    ))}
+                                </nav>
+                            </header>
                             <main class="contenu">
                                 {succes && <div class="flash no-print">{succes}</div>}
                                 {echec && <div class="flash erreur no-print">{echec}</div>}
@@ -166,7 +132,7 @@ export function Layout({ c, titre, children, script }: Props) {
                             {children}
                         </main>
                     )}
-                    {user && <script dangerouslySetInnerHTML={{ __html: SCRIPT_MENU }} />}
+                    {user && <script dangerouslySetInnerHTML={{ __html: SCRIPT_TABLEAUX }} />}
                     {script && <script dangerouslySetInnerHTML={{ __html: script }} />}
                 </body>
             </html>
