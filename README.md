@@ -91,7 +91,7 @@ from visits order by last_at desc;
 
 ## Langues
 
-Lien « Français · العربية » dans le menu et sur la page de connexion. Les traductions sont dans `src/lang/ar.json` (la clé est le texte français), les messages d'erreur dans `src/lang/validation.json`.
+Choix « Français · العربية » dans le menu ☰ en haut et sur la page de connexion. Les traductions sont dans `src/lang/ar.json` (la clé est le texte français), les messages d'erreur dans `src/lang/validation.json`.
 
 ## Organisation du projet
 

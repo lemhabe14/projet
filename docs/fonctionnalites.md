@@ -15,7 +15,7 @@ Une seule fenêtre avec des onglets en haut :
 4. **Ventes** : ventes du jour, clôture de caisse par mode de paiement, annulation d'une vente.
 5. **Dépenses** : loyer, électricité, salaires, transport, matières premières… par mois et par catégorie.
 
-Interface en français et en arabe (Français · العربية en haut de la page), adaptée au téléphone (les 5 onglets tiennent sur une seule ligne).
+Interface en français et en arabe, adaptée au téléphone (les 5 onglets tiennent sur une seule ligne). Le menu ☰ en haut à droite contient la langue et la déconnexion.
 
 ## Retiré pour rester simple
 

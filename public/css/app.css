@@ -20,14 +20,24 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 
 /* ---------- Mise en page ---------- */
 .app { min-height: 100vh; }
-/* En-tête : nom, langue et déconnexion, puis les onglets (Caisse · Produits · Stock…) */
+/* En-tête : nom de la boulangerie, menu ☰ (langue, déconnexion), puis les onglets (Caisse · Produits · Stock…) */
 .entete-app { background: var(--brun); color: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
-.barre-haut { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 10px 24px 6px; }
+.barre-haut { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 24px 4px; }
 .logo { font-weight: 700; font-size: 1.15rem; color: #fff; text-decoration: none; }
-.compte { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; font-size: .9rem; color: #f5e9dc; }
-.compte .langues { margin: 0; }
-.compte form { margin: 0; }
-.compte button { background: none; border: 0; padding: 0; color: #fff; text-decoration: underline; cursor: pointer; font: inherit; }
+.menu-compte { position: relative; }
+.menu-compte summary { list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 6px 10px; border-radius: 8px; color: #f5e9dc; font-size: .9rem; user-select: none; }
+.menu-compte summary::-webkit-details-marker { display: none; }
+.menu-compte summary:hover, .menu-compte[open] summary { background: var(--brun-fonce); color: #fff; }
+.icone-menu { font-size: 1.3rem; line-height: 1; }
+.nom-compte { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panneau-compte { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); min-width: 190px; background: #fff; color: var(--texte); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 8px; z-index: 30; }
+.titre-panneau { margin: 4px 10px 6px; font-size: .8rem; color: var(--texte-2); }
+.panneau-compte .choix { display: block; width: 100%; text-align: start; padding: 10px; border-radius: 8px; color: var(--texte); text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+.panneau-compte a.choix:hover, .panneau-compte button.choix:hover { background: var(--fond); }
+.panneau-compte .choix.actif { font-weight: 700; color: var(--brun-fonce); }
+.panneau-compte hr { border: 0; border-top: 1px solid var(--bordure); margin: 6px 0; }
+.panneau-compte form { margin: 0; }
+.panneau-compte .deconnexion { color: #b42318; }
 .onglets-app { display: flex; gap: 4px; padding: 4px 16px 0; overflow-x: auto; }
 .onglets-app a { padding: 10px 18px; color: #f5e9dc; text-decoration: none; font-weight: 600; white-space: nowrap; border-radius: 8px 8px 0 0; }
 .onglets-app a:hover { background: var(--brun-fonce); color: #fff; }
@@ -134,7 +144,7 @@ textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbbfae; border-rad
     table { font-size: .92rem; }
     .tuile .valeur { font-size: 1.3rem; }
     .contenu { padding: 16px; }
-    .barre-haut { padding: 10px 14px 6px; }
+    .barre-haut { padding: 8px 12px 4px; }
     .onglets-app { padding: 4px 8px 0; }
     .onglets-app a { padding: 10px 12px; }
 }

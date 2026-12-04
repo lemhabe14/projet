@@ -36,6 +36,52 @@ export function Langues({ c }: { c: Context<Env> }) {
     );
 }
 
+/** Menu ☰ en haut : choix de la langue et déconnexion. */
+function MenuCompte({ c, nom }: { c: Context<Env>; nom: string }) {
+    const t = c.var.t;
+    const codes = Object.keys(LANGUES) as Locale[];
+    return (
+        <details class="menu-compte no-print">
+            <summary aria-label={t('Langue et déconnexion')}>
+                <span class="nom-compte">{nom}</span>
+                <span class="icone-menu" aria-hidden="true">☰</span>
+            </summary>
+            <div class="panneau-compte">
+                <p class="titre-panneau">{t('Langue')}</p>
+                {codes.map((code) =>
+                    c.var.locale === code ? (
+                        <span class="choix actif" lang={code} aria-current="true">
+                            ✓ {LANGUES[code]}
+                        </span>
+                    ) : (
+                        <a class="choix" href={`/langue/${code}`} lang={code}>
+                            {LANGUES[code]}
+                        </a>
+                    ),
+                )}
+                <hr />
+                <form method="post" action="/logout">
+                    <button type="submit" class="choix deconnexion">
+                        {t('Déconnexion')}
+                    </button>
+                </form>
+            </div>
+        </details>
+    );
+}
+
+/** Ferme le menu ☰ quand on touche ailleurs ou qu'on appuie sur Échap. */
+const SCRIPT_MENU = `(function () {
+    var menu = document.querySelector('.menu-compte');
+    if (!menu) return;
+    document.addEventListener('click', function (e) {
+        if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+})();`;
+
 /**
  * Sur téléphone, les listes s'affichent ligne par ligne (une petite carte par ligne) :
  * chaque cellule reçoit le titre de sa colonne (data-label), affiché par le CSS (table.empilable).
@@ -101,12 +147,7 @@ export function Layout({ c, titre, children, script }: Props) {
                                     <a class="logo" href="/caisse">
                                         {t('Boulangerie Aacloud')}
                                     </a>
-                                    <div class="compte">
-                                        <Langues c={c} />
-                                        <form method="post" action="/logout">
-                                            {user.name} · <button type="submit">{t('Déconnexion')}</button>
-                                        </form>
-                                    </div>
+                                    <MenuCompte c={c} nom={user.name} />
                                 </div>
                                 <nav class="onglets-app" aria-label={t('Menu')}>
                                     {ONGLETS.map(([adresse, libelle, prefixes]) => (
@@ -130,7 +171,7 @@ export function Layout({ c, titre, children, script }: Props) {
                             {children}
                         </main>
                     )}
-                    {user && <script dangerouslySetInnerHTML={{ __html: SCRIPT_TABLEAUX }} />}
+                    {user && <script dangerouslySetInnerHTML={{ __html: SCRIPT_MENU + SCRIPT_TABLEAUX }} />}
                     {script && <script dangerouslySetInnerHTML={{ __html: script }} />}
                 </body>
             </html>
