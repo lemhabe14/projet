@@ -118,7 +118,7 @@ export const SQL_EN_ALERTE = '(stock <= 0 OR (seuil_alerte IS NOT NULL AND stock
  * entree / sortie : quantite positive. inventaire : quantite = stock compté.
  * production : quantite = variation (négative quand la production utilise la matière).
  * Lance ErreurValidation({ quantite }) si le stock deviendrait négatif, sauf pour la production :
- * la fabrication a eu lieu, c'est le stock noté qui est faux et un inventaire le corrigera.
+ * la page Production vérifie le stock de toutes les matières avant d'enregistrer (stockInsuffisant).
  */
 export async function mouvementStock(
     c: Context<Env>,

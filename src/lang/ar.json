@@ -438,7 +438,10 @@
     "Utilisée dans les recettes (pour 1 pièce) :": "مستعملة في الوصفات (لقطعة واحدة):",
     "Les matières des recettes sont retirées du stock selon la quantité produite.": "تُخصم مواد الوصفات من المخزون حسب الكمية المنتجة.",
     "Stock : :liste.": "المخزون: :liste.",
-    "Stock négatif pour :noms : un achat n'a peut-être pas été noté. Faites un inventaire dans Stock.": "مخزون سالب لـ :noms: ربما لم تُسجَّل عملية شراء. قم بجرد في صفحة المخزون.",
     "Une matière est en double dans la recette.": "مادة مكررة في الوصفة.",
-    "Indiquez la quantité de chaque matière de la recette.": "حدد كمية كل مادة في الوصفة."
+    "Indiquez la quantité de chaque matière de la recette.": "حدد كمية كل مادة في الوصفة.",
+    ":nom (:stock :unite en stock)": ":nom (:stock :unite في المخزون)",
+    ":nom (il faut :besoin :unite, il reste :stock :unite)": ":nom (المطلوب :besoin :unite، المتبقي :stock :unite)",
+    "Stock insuffisant pour cette production : :liste. Rien n'a été enregistré : ajoutez un achat ou une entrée dans Stock, ou baissez la quantité produite.": "المخزون غير كافٍ لهذا الإنتاج: :liste. لم يُسجَّل أي شيء: أضف عملية شراء أو إدخالًا في المخزون، أو خفّض الكمية المنتجة.",
+    "Attention : le stock ne suffit pas pour fabriquer 1 pièce : :liste. La production de ce produit sera refusée tant que le stock n'est pas suffisant.": "تنبيه: المخزون لا يكفي لصنع قطعة واحدة: :liste. سيُرفض إنتاج هذا المنتج ما دام المخزون غير كافٍ."
 }

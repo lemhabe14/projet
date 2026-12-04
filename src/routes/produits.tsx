@@ -5,7 +5,7 @@ import type { Context } from 'hono';
 import { raw } from 'hono/html';
 import type { Env } from '../types';
 import { lireFormulaire, old, rediriger, refuser, valider, type Saisie } from '../lib/formulaire';
-import { mru, maintenant } from '../lib/format';
+import { mru, maintenant, qte } from '../lib/format';
 import { Erreur, Methode, js, page } from '../views/layout';
 
 const app = new Hono<Env>();
@@ -20,7 +20,7 @@ type Produit = {
     recette_count?: number;
 };
 type Categorie = { id: number; nom: string };
-type MatiereChoix = { id: number; nom: string; unite: string };
+type MatiereChoix = { id: number; nom: string; unite: string; stock: number };
 type LigneRecette = { matiere_id: number | string | null; quantite: number | string | null };
 
 /** Échappe un texte pour l'insérer dans du HTML brut (équivalent de e()). */
@@ -36,7 +36,7 @@ async function categories(c: Context<Env>) {
 }
 
 async function matieres(c: Context<Env>) {
-    const { results } = await c.env.DB.prepare('SELECT id, nom, unite FROM matieres ORDER BY nom').all<MatiereChoix>();
+    const { results } = await c.env.DB.prepare('SELECT id, nom, unite, stock FROM matieres ORDER BY nom').all<MatiereChoix>();
     return results;
 }
 
@@ -76,7 +76,7 @@ function Ligne({ c, i, ligne, choix }: { c: Context<Env>; i: number | string; li
                 <option value="">{t('— Matière —')}</option>
                 {choix.map((m) => (
                     <option value={String(m.id)} data-unite={m.unite} selected={String(ligne.matiere_id ?? '') === String(m.id)}>
-                        {m.nom}
+                        {t(':nom (:stock :unite en stock)', { nom: m.nom, stock: qte(m.stock, c.var.locale), unite: m.unite })}
                     </option>
                 ))}
             </select>
@@ -368,6 +368,36 @@ async function validerProduit(c: Context<Env>, saisie: Saisie) {
     };
 }
 
+/**
+ * Avertit (sans bloquer) si le stock actuel ne suffit pas pour fabriquer 1 pièce :
+ * le produit est enregistré, mais la production sera refusée tant que le stock manque.
+ */
+async function avertirStock(c: Context<Env>, recette: { matiere_id: number; quantite: number }[]) {
+    if (!recette.length) return;
+    const t = c.var.t;
+    const ids = recette.map((l) => l.matiere_id);
+    const { results: mats } = await c.env.DB.prepare(`SELECT id, nom, unite, stock FROM matieres WHERE id IN (${ids.map(() => '?').join(', ')}) ORDER BY nom`)
+        .bind(...ids)
+        .all<MatiereChoix>();
+    const manque = mats.filter((m) => recette.some((l) => l.matiere_id === m.id && l.quantite > m.stock));
+    if (!manque.length) return;
+    c.var.session.flash(
+        'erreur',
+        t("Attention : le stock ne suffit pas pour fabriquer 1 pièce : :liste. La production de ce produit sera refusée tant que le stock n'est pas suffisant.", {
+            liste: manque
+                .map((m) =>
+                    t(':nom (il faut :besoin :unite, il reste :stock :unite)', {
+                        nom: m.nom,
+                        besoin: qte(recette.find((l) => l.matiere_id === m.id)!.quantite, c.var.locale),
+                        stock: qte(m.stock, c.var.locale),
+                        unite: m.unite,
+                    }),
+                )
+                .join(', '),
+        }),
+    );
+}
+
 /** Requêtes qui enregistrent la recette d'un produit (à lancer dans un batch). */
 function insererRecette(c: Context<Env>, produitId: number, recette: { matiere_id: number; quantite: number }[], now: string) {
     return recette.map((l) =>
@@ -395,6 +425,7 @@ app.post('/produits', async (c) => {
         .first<{ id: number }>();
     const recette = insererRecette(c, cree!.id, v.recette, now);
     if (recette.length) await c.env.DB.batch(recette);
+    await avertirStock(c, v.recette);
     return rediriger(c, '/produits', t('Produit ajouté.'));
 });
 
@@ -422,6 +453,7 @@ app.put('/produits/:id{[0-9]+}', async (c) => {
         db.prepare('DELETE FROM recettes WHERE produit_id = ?').bind(id),
         ...insererRecette(c, id, v.recette, now),
     ]);
+    await avertirStock(c, v.recette);
     return rediriger(c, '/produits', t('Produit modifié.'));
 });
 

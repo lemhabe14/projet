@@ -87,6 +87,8 @@ La même commande crée un autre compte si l'e-mail est différent. Supprimez en
 
 Dans **Produits → Modifier**, la partie « Recette (pour 1 pièce) » indique les matières du stock utilisées pour fabriquer une pièce (exemple : Baguette = 0,25 kg de farine + 0,005 kg de sel). Quand la production du jour est enregistrée, ces quantités sont retirées du stock (mouvement « Production » dans l'historique de la matière). Corriger ou vider une ligne de production remet la différence dans le stock.
 
+Si le stock ne suffit pas, la production est **refusée** (rien n'est enregistré) avec la quantité qui manque. Le formulaire du produit affiche le stock de chaque matière et prévient si une recette demande plus que le stock actuel pour 1 pièce.
+
 ## Voir les visites
 
 Chaque visite est comptée dans la table `visits` de D1 : une ligne par visiteur et par jour, avec l'appareil (Téléphone, Tablette, Ordinateur), le système (Android, iPhone, Windows…), le navigateur, le pays, le nombre d'écrans ouverts et si la personne s'est connectée.
