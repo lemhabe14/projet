@@ -1,6 +1,6 @@
 {
     "Accueil": "الرئيسية",
-    "Boulangerie ERP": "نظام المخبزة",
+    "Boulangerie Aacloud": "مخبزة Aacloud",
     "Tableau de bord": "لوحة القيادة",
     "Caisse": "الصندوق",
     "Ventes": "المبيعات",
@@ -424,24 +424,5 @@
     "← Retour aux commandes": "→ العودة إلى الطلبيات",
     "Page introuvable.": "الصفحة غير موجودة.",
     "Trop de tentatives. Réessayez dans :secondes secondes.": "محاولات كثيرة. أعد المحاولة بعد :secondes ثانية.",
-    "Menu": "القائمة",
-    "Recette": "الوصفة",
-    "Recette (pour 1 pièce)": "الوصفة (لقطعة واحدة)",
-    "Les matières du stock utilisées pour fabriquer 1 pièce. Quand vous enregistrez la production, ces quantités sont retirées du stock.": "المواد من المخزون المستعملة لصنع قطعة واحدة. عند تسجيل الإنتاج، تُخصم هذه الكميات من المخزون.",
-    "Aucune matière dans le stock. :lien.": "لا توجد مواد في المخزون. :lien.",
-    "Ajouter une matière": "إضافة مادة",
-    "— Matière —": "— المادة —",
-    "Quantité pour 1 pièce": "الكمية لقطعة واحدة",
-    "Retirer": "حذف",
-    ":nombre matière(s)": ":nombre مادة",
-    "Cette matière n'est dans aucune recette : seules les sorties notées ici la retirent du stock.": "هذه المادة ليست في أي وصفة: لا تُخصم من المخزون إلا بالإخراجات المسجلة هنا.",
-    "Utilisée dans les recettes (pour 1 pièce) :": "مستعملة في الوصفات (لقطعة واحدة):",
-    "Les matières des recettes sont retirées du stock selon la quantité produite.": "تُخصم مواد الوصفات من المخزون حسب الكمية المنتجة.",
-    "Stock : :liste.": "المخزون: :liste.",
-    "Une matière est en double dans la recette.": "مادة مكررة في الوصفة.",
-    "Indiquez la quantité de chaque matière de la recette.": "حدد كمية كل مادة في الوصفة.",
-    ":nom (:stock :unite en stock)": ":nom (:stock :unite في المخزون)",
-    ":nom (il faut :besoin :unite, il reste :stock :unite)": ":nom (المطلوب :besoin :unite، المتبقي :stock :unite)",
-    "Stock insuffisant pour cette production : :liste. Rien n'a été enregistré : ajoutez un achat ou une entrée dans Stock, ou baissez la quantité produite.": "المخزون غير كافٍ لهذا الإنتاج: :liste. لم يُسجَّل أي شيء: أضف عملية شراء أو إدخالًا في المخزون، أو خفّض الكمية المنتجة.",
-    "Attention : le stock ne suffit pas pour fabriquer 1 pièce : :liste. La production de ce produit sera refusée tant que le stock n'est pas suffisant.": "تنبيه: المخزون لا يكفي لصنع قطعة واحدة: :liste. سيُرفض إنتاج هذا المنتج ما دام المخزون غير كافٍ."
+    "Menu": "القائمة"
 }

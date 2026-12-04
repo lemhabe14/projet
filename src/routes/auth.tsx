@@ -17,7 +17,7 @@ app.get('/login', invite, (c) => {
         c,
         t('Connexion'),
         <div class="card">
-            <h1>{t('Boulangerie ERP')}</h1>
+            <h1>{t('Boulangerie Aacloud')}</h1>
             <p class="muted" style="margin-top: 0;">
                 {t('Connectez-vous pour continuer.')}
             </p>

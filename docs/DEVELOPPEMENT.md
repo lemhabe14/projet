@@ -16,7 +16,6 @@ Application Cloudflare Workers + Hono + D1. Les pages sont générées côté se
 | `src/lib/session.ts` | Sessions en base D1, messages flash, `authentifie` |
 | `src/lib/visites.ts` | Comptage des visites (table `visits`) |
 | `schema.sql` | Toutes les tables et les données d'exemple. |
-| `migrations/*.sql` | Changements de structure pour une base déjà en ligne. |
 
 Variables de requête : `c.var.user` (`{ id, name, email }`), `c.var.t`, `c.var.locale`, `c.var.session`, `c.var.errors`, `c.var.old`. Base : `c.env.DB`.
 
@@ -60,7 +59,7 @@ app.post('/produits', async (c) => {
 - Plusieurs écritures qui vont ensemble : `await db.batch([stmt1, stmt2])` (une seule transaction). Pas de transaction interactive dans D1.
 - `created_at` / `updated_at` ont une valeur par défaut ; mettre `updated_at = ?` avec `maintenant()` dans les `UPDATE`. Horodatages en UTC, format « AAAA-MM-JJ HH:MM:SS », comparables en texte. Un jour : `substr(created_at, 1, 10) = ?`.
 - Les booléens sont des entiers 0/1. Les quantités de stock sont des REAL : arrondir avec `arrondi3`.
-- Nouvelle table ou colonne : l'ajouter dans `schema.sql` (installations neuves) **et** dans un nouveau fichier `migrations/AAAA-MM-JJ-nom.sql` (base déjà en ligne).
+- Nouvelle table : l'ajouter dans `schema.sql` (`CREATE TABLE IF NOT EXISTS`). Une nouvelle colonne sur une table existante demande un `ALTER TABLE` à lancer une fois sur la base en ligne (`npx wrangler d1 execute boulangerie --remote --command "…"`).
 
 ## Traductions
 

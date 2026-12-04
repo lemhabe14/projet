@@ -1,4 +1,4 @@
-# Boulangerie ERP
+# Boulangerie Aacloud
 
 ERP simple pour gérer une boulangerie, en ligne 24 h/24 sur l'offre **gratuite** de Cloudflare (il reste disponible quand le PC est éteint).
 
@@ -11,7 +11,7 @@ Lien en ligne : https://boulangerie-erp.appartements-erp.workers.dev
 | Interface | HTML + CSS (`public/css/app.css`) + un peu de JavaScript, en français et en arabe |
 | Connexion | Session en base D1 (cookie HttpOnly), mots de passe hachés en PBKDF2-SHA256 |
 
-Modules : tableau de bord, caisse et ticket, ventes et clôture, commandes clients, production du jour, stock des matières premières, recettes (produits reliés au stock), achats et fournisseurs, dépenses, produits et catégories. Tous les comptes ont accès à tout (pas de rôles). Le détail est dans [docs/fonctionnalites.md](docs/fonctionnalites.md).
+Modules : tableau de bord, caisse et ticket, ventes et clôture, commandes clients, production du jour, stock des matières premières, achats et fournisseurs, dépenses, produits et catégories. Tous les comptes ont accès à tout (pas de rôles). Le détail est dans [docs/fonctionnalites.md](docs/fonctionnalites.md).
 
 ## Installation (Windows, PowerShell, dans ce dossier)
 
@@ -61,14 +61,6 @@ npx wrangler deploy
 
 Le lien `https://boulangerie-erp.<votre-sous-domaine>.workers.dev` est affiché à la fin.
 
-### Mise à jour de la base en ligne
-
-`schema.sql` crée seulement ce qui manque, il ne modifie pas une table existante. Les changements de structure sont dans `migrations/`, à lancer une seule fois sur une base créée avant eux :
-
-```powershell
-npx wrangler d1 execute boulangerie --remote --file=migrations/2026-12-04-recettes.sql
-```
-
 ## Compte administrateur
 
 `schema.sql` crée le compte `admin@boulangerie.local` avec le mot de passe `boulangerie2026`. **Changez-le avant de partager le lien** :
@@ -82,12 +74,6 @@ npx wrangler d1 execute boulangerie --remote --file=admin.sql
 ```
 
 La même commande crée un autre compte si l'e-mail est différent. Supprimez ensuite `admin.sql` (il n'est pas envoyé sur GitHub).
-
-## Recettes : produits et stock reliés
-
-Dans **Produits → Modifier**, la partie « Recette (pour 1 pièce) » indique les matières du stock utilisées pour fabriquer une pièce (exemple : Baguette = 0,25 kg de farine + 0,005 kg de sel). Quand la production du jour est enregistrée, ces quantités sont retirées du stock (mouvement « Production » dans l'historique de la matière). Corriger ou vider une ligne de production remet la différence dans le stock.
-
-Si le stock ne suffit pas, la production est **refusée** (rien n'est enregistré) avec la quantité qui manque. Le formulaire du produit affiche le stock de chaque matière et prévient si une recette demande plus que le stock actuel pour 1 pièce.
 
 ## Voir les visites
 
@@ -117,7 +103,6 @@ src/lib/             formulaires et validation, formats, règles métier, sessio
 src/lang/            traductions arabes et messages de validation
 public/              fichiers statiques (CSS, robots.txt)
 schema.sql           tables et données d'exemple
-migrations/          mises à jour de la base en ligne
 scripts/             création ou changement d'un compte (npm run admin)
 docs/                fonctionnalités et notes pour les développeurs
 ```

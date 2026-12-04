@@ -112,7 +112,7 @@ export function Layout({ c, titre, children, script }: Props) {
                 <head>
                     <meta charset="utf-8" />
                     <meta name="viewport" content="width=device-width, initial-scale=1" />
-                    <title>{`${titre ?? t('Accueil')} · ${t('Boulangerie ERP')}`}</title>
+                    <title>{`${titre ?? t('Accueil')} · ${t('Boulangerie Aacloud')}`}</title>
                     <link rel="stylesheet" href="/css/app.css" />
                     <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />
                 </head>
@@ -122,7 +122,7 @@ export function Layout({ c, titre, children, script }: Props) {
                             <aside class="menu" id="menu">
                                 <div class="menu-haut">
                                     <a class="logo" href="/">
-                                        {t('Boulangerie ERP')}
+                                        {t('Boulangerie Aacloud')}
                                     </a>
                                     {/* Sur téléphone : bouton qui ouvre et ferme le menu */}
                                     <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-contenu">

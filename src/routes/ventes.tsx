@@ -176,7 +176,7 @@ app.get('/ventes/:id{[0-9]+}', async (c) => {
             <div class="card">
                 <div class="ticket">
                     <div style="text-align: center;">
-                        <strong>{t('Boulangerie ERP')}</strong>
+                        <strong>{t('Boulangerie Aacloud')}</strong>
                         <br />
                         {t('Ticket n° :id', { id: vente.id })}
                         <br />

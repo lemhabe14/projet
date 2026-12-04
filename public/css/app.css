@@ -61,13 +61,6 @@ input[type=email], input[type=password], input[type=text], input[type=number], i
 }
 .inline { display: flex; gap: 8px; align-items: center; }
 .inline input, .inline select { width: auto; }
-.recette { border: 1px solid var(--grille); border-radius: 8px; padding: 10px 14px 14px; margin-inline: 0; }
-.recette legend { font-weight: 600; padding: 0 6px; }
-.recette .aide { font-size: .9rem; margin: 0 0 10px; }
-.ligne-recette { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.ligne-recette select { flex: 1 1 auto; min-width: 0; width: auto; }
-.ligne-recette input { flex: 0 0 96px; width: 96px; }
-.ligne-recette .unite { flex: 0 0 auto; min-width: 2.5em; font-size: .9rem; }
 .error { color: var(--rouge); margin-top: 6px; font-size: .9rem; }
 .flash { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; background: #e8f5ec; color: var(--vert); border: 1px solid #bfe3ca; }
 .flash.erreur { background: #fdecee; color: var(--rouge); border-color: #f5c2c8; }

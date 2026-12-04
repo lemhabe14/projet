@@ -97,7 +97,6 @@ export const TYPES_MOUVEMENT: Record<string, string> = {
     entree: 'Entrée',
     sortie: 'Sortie',
     inventaire: 'Inventaire',
-    production: 'Production',
 };
 
 export const libelleType = (type: string, t: Traduire) => t(TYPES_MOUVEMENT[type] ?? type);
@@ -116,27 +115,23 @@ export const SQL_EN_ALERTE = '(stock <= 0 OR (seuil_alerte IS NOT NULL AND stock
 /**
  * Enregistre un mouvement de stock et met à jour la matière.
  * entree / sortie : quantite positive. inventaire : quantite = stock compté.
- * production : quantite = variation (négative quand la production utilise la matière).
- * Lance ErreurValidation({ quantite }) si le stock deviendrait négatif, sauf pour la production :
- * la page Production vérifie le stock de toutes les matières avant d'enregistrer (stockInsuffisant).
+ * Lance ErreurValidation({ quantite }) si le stock deviendrait négatif.
  */
 export async function mouvementStock(
     c: Context<Env>,
     matiereId: number,
-    type: 'entree' | 'sortie' | 'inventaire' | 'production',
+    type: 'entree' | 'sortie' | 'inventaire',
     quantite: number,
     userId: number | null,
     note: string | null = null,
-    productionId: number | null = null,
 ): Promise<{ stock: number }> {
     const db = c.env.DB;
     for (let essai = 0; essai < 3; essai++) {
         const m = await db.prepare('SELECT id, nom, unite, stock FROM matieres WHERE id = ?').bind(matiereId).first<Matiere>();
         if (!m) throw new Error('Matière introuvable');
-        const variation =
-            type === 'entree' ? quantite : type === 'sortie' ? -quantite : type === 'production' ? quantite : quantite - m.stock;
+        const variation = type === 'entree' ? quantite : type === 'sortie' ? -quantite : quantite - m.stock;
         const nouveau = arrondi3(m.stock + variation);
-        if (nouveau < 0 && type !== 'production') {
+        if (nouveau < 0) {
             throw new ErreurValidation({
                 quantite: c.var.t(
                     'Stock insuffisant : il reste :quantite :unite de :nom. Si le stock réel est différent, faites un inventaire.',
@@ -150,10 +145,10 @@ export async function mouvementStock(
             db.prepare('UPDATE matieres SET stock = ?, updated_at = ? WHERE id = ? AND stock = ?').bind(nouveau, now, m.id, m.stock),
             db
                 .prepare(
-                    `INSERT INTO mouvements_stock (matiere_id, user_id, type, quantite, stock_apres, note, production_id, created_at, updated_at)
-                     SELECT ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE changes() > 0`,
+                    `INSERT INTO mouvements_stock (matiere_id, user_id, type, quantite, stock_apres, note, created_at, updated_at)
+                     SELECT ?, ?, ?, ?, ?, ?, ?, ? WHERE changes() > 0`,
                 )
-                .bind(m.id, userId, type, arrondi3(variation), nouveau, note, productionId, now, now),
+                .bind(m.id, userId, type, arrondi3(variation), nouveau, note, now, now),
         ]);
         if (maj.meta.changes > 0) return { stock: nouveau };
     }
