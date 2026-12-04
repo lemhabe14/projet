@@ -13,14 +13,14 @@ Une seule fenêtre avec des onglets en haut :
 2. **Produits** : catalogue, prix, actif / inactif, rangés par catégorie (bouton « Catégories »).
 3. **Stock** : matières premières (farine, sucre, levure…), entrées, sorties, inventaire, historique, alerte « Stock bas ».
 4. **Ventes** : ventes du jour, clôture de caisse par mode de paiement, annulation d'une vente.
-5. **Achats** : achats chez les fournisseurs (matières entrées automatiquement en stock), paiements, reste à payer.
-6. **Dépenses** : loyer, électricité, salaires, transport… par mois et par catégorie.
+5. **Dépenses** : loyer, électricité, salaires, transport, matières premières… par mois et par catégorie.
 
-Interface en français et en arabe (Français · العربية en haut de la page), adaptée au téléphone.
+Interface en français et en arabe (Français · العربية en haut de la page), adaptée au téléphone (les 5 onglets tiennent sur une seule ligne).
 
 ## Retiré pour rester simple
 
-Le 4 décembre 2026 : tableau de bord, production du jour, commandes clients et recettes (lien produits ↔ stock).
+Le 4 décembre 2026 : tableau de bord, production du jour, commandes clients, recettes (lien produits ↔ stock), achats et fournisseurs.
+Un achat de farine ou de sucre se note maintenant comme une dépense (catégorie « Matières premières ») et la quantité comme une entrée dans Stock.
 Les anciennes données restent dans la base ; l'ancienne version est dans Git (tag `avant-simplification`).
 
 ## Hors périmètre

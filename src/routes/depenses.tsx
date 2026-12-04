@@ -62,8 +62,7 @@ app.get('/depenses', async (c) => {
                 <div>
                     <h1>{t('Dépenses de :mois', { mois: isoFormat(mois, 'MMMM YYYY', locale) })}</h1>
                     <p>
-                        {t('Loyer, électricité, salaires, transport… Les achats de farine, sucre, etc. se saisissent dans')}{' '}
-                        <a href="/achats">{t('Achats')}</a>.
+                        {t('Loyer, électricité, salaires, transport, matières premières…')}
                     </p>
                 </div>
                 <div class="inline">

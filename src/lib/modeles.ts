@@ -1,4 +1,4 @@
-// Constantes et règles métier partagées (ventes, stock, achats, dépenses).
+// Constantes et règles métier partagées (ventes, stock, dépenses).
 import type { Context } from 'hono';
 import type { Env } from '../types';
 import type { Traduire } from './i18n';
@@ -96,23 +96,6 @@ export async function mouvementStock(
     throw new Error('Le stock a changé pendant l\'enregistrement, réessayez.');
 }
 
-// ---------- Achats ----------
-
-/** Montant total dû aux fournisseurs (tous, ou un seul). */
-export async function resteDuTotal(db: D1Database, fournisseurId?: number): Promise<number> {
-    const filtre = fournisseurId ? ' WHERE fournisseur_id = ?' : '';
-    const achats = db.prepare('SELECT COALESCE(SUM(total), 0) AS s FROM achats' + filtre);
-    const paiements = db.prepare(
-        'SELECT COALESCE(SUM(p.montant), 0) AS s FROM paiements_achat p JOIN achats a ON a.id = p.achat_id' +
-            (fournisseurId ? ' WHERE a.fournisseur_id = ?' : ''),
-    );
-    const [a, p] = await db.batch<{ s: number }>(fournisseurId ? [achats.bind(fournisseurId), paiements.bind(fournisseurId)] : [achats, paiements]);
-    return (a.results[0]?.s ?? 0) - (p.results[0]?.s ?? 0);
-}
-
-/** Expression SQL du montant payé d'un achat (alias de table « achats »). */
-export const SQL_PAYE_ACHAT = '(SELECT COALESCE(SUM(montant), 0) FROM paiements_achat WHERE paiements_achat.achat_id = achats.id)';
-
 // ---------- Dépenses ----------
 
 export const CATEGORIES_DEPENSE: Record<string, string> = {
@@ -121,6 +104,7 @@ export const CATEGORIES_DEPENSE: Record<string, string> = {
     eau: 'Eau',
     salaires: 'Salaires',
     transport: 'Transport',
+    matieres: 'Matières premières (farine, sucre…)',
     entretien: 'Entretien et réparations',
     impots: 'Impôts et taxes',
     autre: 'Autre',

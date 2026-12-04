@@ -28,10 +28,10 @@ h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .compte .langues { margin: 0; }
 .compte form { margin: 0; }
 .compte button { background: none; border: 0; padding: 0; color: #fff; text-decoration: underline; cursor: pointer; font: inherit; }
-.onglets { display: flex; gap: 4px; padding: 4px 16px 0; overflow-x: auto; }
-.onglets a { padding: 10px 18px; color: #f5e9dc; text-decoration: none; font-weight: 600; white-space: nowrap; border-radius: 8px 8px 0 0; }
-.onglets a:hover { background: var(--brun-fonce); color: #fff; }
-.onglets a.actif { background: var(--fond); color: var(--brun-fonce); }
+.onglets-app { display: flex; gap: 4px; padding: 4px 16px 0; overflow-x: auto; }
+.onglets-app a { padding: 10px 18px; color: #f5e9dc; text-decoration: none; font-weight: 600; white-space: nowrap; border-radius: 8px 8px 0 0; }
+.onglets-app a:hover { background: var(--brun-fonce); color: #fff; }
+.onglets-app a.actif { background: var(--fond); color: var(--brun-fonce); }
 .contenu { padding: 24px 32px; max-width: 1280px; margin: 0 auto; }
 .entete { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
 .entete p { margin: 0; color: var(--texte-2); }
@@ -78,8 +78,7 @@ tr:last-child td { border-bottom: 0; }
 .flash.alerte { background: #fff3e0; color: #6b3a00; border-color: #f3d1a2; }
 .flash.alerte a { color: #6b3a00; font-weight: 600; }
 
-/* Tableaux de saisie (lignes d'un achat) */
-.saisie td { padding: 6px 8px; }
+/* Petit champ de quantité (stock) */
 input.qte-saisie { width: 80px; text-align: end; padding: 6px 8px; }
 
 /* ---------- Tuiles (chiffres clés) ---------- */
@@ -136,8 +135,8 @@ textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbbfae; border-rad
     .tuile .valeur { font-size: 1.3rem; }
     .contenu { padding: 16px; }
     .barre-haut { padding: 10px 14px 6px; }
-    .onglets { padding: 4px 8px 0; }
-    .onglets a { padding: 10px 12px; }
+    .onglets-app { padding: 4px 8px 0; }
+    .onglets-app a { padding: 10px 12px; }
 }
 
 /* Listes sur téléphone : une petite carte par ligne, chaque valeur avec le titre de sa colonne */
@@ -161,23 +160,11 @@ textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbbfae; border-rad
     form.inline > input, form.inline > select { flex: 1 1 140px; min-width: 0; }
 }
 
-/* Onglets sur téléphone : trois par ligne, en-tête non fixe pour garder de la place */
+/* Onglets sur téléphone : tous sur une ligne, en-tête non fixe pour garder de la place */
 @media (max-width: 700px) {
     .entete-app { position: static; }
-    .onglets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px 8px 8px; overflow: visible; }
-    .onglets a { text-align: center; padding: 9px 4px; border-radius: 8px; }
-}
-
-/* Lignes d'un achat sur téléphone : chaque ligne devient un petit bloc avec ses libellés */
-@media (max-width: 700px) {
-    .lignes-achat thead { display: none; }
-    .lignes-achat, .lignes-achat tbody { display: block; }
-    .lignes-achat tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; padding: 10px 0; border-bottom: 1px solid var(--grille); }
-    .lignes-achat td { display: block; padding: 0; border: 0; text-align: start; position: static !important; min-width: 0 !important; }
-    .lignes-achat td:nth-child(1), .lignes-achat td:nth-child(2) { grid-column: 1 / -1; }
-    .lignes-achat td[data-label]::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 600; color: var(--texte-2); margin-bottom: 3px; }
-    .lignes-achat input, .lignes-achat select { width: 100% !important; }
-    .lignes-achat .retirer .btn { padding: 9px 12px; }
+    .onglets-app { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 4px 4px 0; overflow: visible; }
+    .onglets-app a { text-align: center; padding: 10px 2px; font-size: .85rem; border-radius: 8px 8px 0 0; overflow: hidden; text-overflow: ellipsis; }
 }
 
 @media print {

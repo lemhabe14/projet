@@ -19,8 +19,6 @@ import ventes from './routes/ventes';
 import produits from './routes/produits';
 import categories from './routes/categories';
 import stock from './routes/stock';
-import achats from './routes/achats';
-import fournisseurs from './routes/fournisseurs';
 import depenses from './routes/depenses';
 
 const app = new Hono<Env>();
@@ -63,8 +61,6 @@ app.route('/', ventes);
 app.route('/', produits);
 app.route('/', categories);
 app.route('/', stock);
-app.route('/', achats);
-app.route('/', fournisseurs);
 app.route('/', depenses);
 
 app.notFound((c) => {

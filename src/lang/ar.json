@@ -354,7 +354,6 @@
     "Laissez une ligne vide si le produit n'a pas été fabriqué. L'écart s'affiche une fois les invendus saisis.": "اترك السطر فارغًا إذا لم يُصنع المنتج. يظهر الفرق بعد إدخال غير المباع.",
     "Le client vient la chercher": "الزبون جاء لاستلامها",
     "Le matin : prévu et produit. Le soir : invendus et pertes.": "في الصباح: المتوقع والمنتَج. في المساء: غير المباع والخسائر.",
-    "Loyer, électricité, salaires, transport… Les achats de farine, sucre, etc. se saisissent dans": "الإيجار، الكهرباء، الرواتب، النقل… أما مشتريات الدقيق والسكر وغيرها فتُسجَّل في",
     "Marquer retirée": "تأكيد الاستلام",
     "Modifier la commande": "تعديل الطلبية",
     "Modifier la commande n° :id": "تعديل الطلبية رقم :id",
@@ -424,5 +423,7 @@
     "Trop de tentatives. Réessayez dans :secondes secondes.": "محاولات كثيرة. أعد المحاولة بعد :secondes ثانية.",
     "Menu": "القائمة",
     "Quand le stock descend à ce niveau, la matière est marquée « Stock bas ».": "عندما ينخفض المخزون إلى هذا المستوى، تُعلَّم المادة بـ « مخزون منخفض ».",
-    "Annuler la vente n° :id (:total) ? Elle sera supprimée des ventes.": "إلغاء البيع رقم :id (:total)؟ سيُحذف من المبيعات."
+    "Annuler la vente n° :id (:total) ? Elle sera supprimée des ventes.": "إلغاء البيع رقم :id (:total)؟ سيُحذف من المبيعات.",
+    "Loyer, électricité, salaires, transport, matières premières…": "الإيجار، الكهرباء، الرواتب، النقل، المواد الأولية…",
+    "Matières premières (farine, sucre…)": "المواد الأولية (دقيق، سكر…)"
 }

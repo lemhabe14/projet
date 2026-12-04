@@ -11,7 +11,7 @@ Application Cloudflare Workers + Hono + D1. Les pages sont générées côté se
 | `src/views/layout.tsx` | `page(c, titre, contenu, script?)`, `<Erreur c champ>`, `<Methode m="DELETE"/>`, `js(valeur)` ; en-tête avec les onglets (liste ONGLETS) et listes en cartes sur petit écran. |
 | `src/lib/formulaire.ts` | `lireFormulaire(c)`, `valider(c, saisie, regles)`, `refuser(c, errors, saisie)`, `retour(c, {succes})`, `rediriger(c, url, succes)`, `old(c, cle, defaut)`, `erreur(c, cle)`, `lire(obj, 'a.b.0')` |
 | `src/lib/format.ts` | `mru(n, locale)`, `qte(n, locale)`, `nombre(txt, locale)`, `format(d, 'd/m/Y H:i')`, `isoFormat(d, 'dddd D MMMM YYYY', locale)`, `aujourdhui(decalage)`, `ajouterJours`, `maintenant()`, `moisCourant(decalage)`, `bornesMois('2026-12')`, `arrondi3` |
-| `src/lib/modeles.ts` | Constantes et règles métier : modes de paiement, statuts de commande, types de mouvement, catégories de dépense, unités, `mouvementStock()`, `resteDuTotal()`, `ErreurValidation`… |
+| `src/lib/modeles.ts` | Constantes et règles métier : modes de paiement, types de mouvement, catégories de dépense, unités, `mouvementStock()`, `ErreurValidation`… |
 | `src/lib/i18n.ts` | Traductions : `c.var.t('Texte français', { param })` ; `c.var.locale` vaut `'fr'` ou `'ar'` |
 | `src/lib/session.ts` | Sessions en base D1, messages flash, `authentifie` |
 | `src/lib/visites.ts` | Comptage des visites (table `visits`) |
@@ -28,7 +28,7 @@ Variables de requête : `c.var.user` (`{ id, name, email }`), `c.var.t`, `c.var.
 - Erreurs et ancienne saisie : `<Erreur c={c} champ="champ" />`, `old(c, 'champ', x)`, `!!c.var.errors['x']`.
 - JavaScript de la page : 4e argument de `page(c, titre, contenu, script)` (texte JS). Valeurs du serveur → `${js(valeur)}`.
 - Messages : `return rediriger(c, '/produits', t('Produit ajouté.'))` ou `return retour(c, { succes: … })` ; la mise en page les affiche.
-- Sur téléphone, les tableaux de `main` deviennent des cartes (titre de colonne devant chaque valeur). Les tableaux de saisie ont la classe `saisie` ; le ticket (`.ticket`) garde sa forme.
+- Sur téléphone, les tableaux de `main` deviennent des cartes (titre de colonne devant chaque valeur). Le ticket (`.ticket`) garde sa forme.
 
 ## Routes et validation
 

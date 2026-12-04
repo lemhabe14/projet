@@ -438,7 +438,7 @@ app.delete('/stock/:id{[0-9]+}', async (c) => {
     const db = c.env.DB;
     const matiere = await trouver(c);
     if (!matiere) return c.notFound();
-    // Comme les clés étrangères : l'historique part avec la matière, les lignes d'achat gardent leur désignation
+    // L'historique part avec la matière (les anciennes lignes d'achat gardent leur désignation)
     await db.batch([
         db.prepare('DELETE FROM mouvements_stock WHERE matiere_id = ?').bind(matiere.id),
         db.prepare('UPDATE achat_lignes SET matiere_id = NULL WHERE matiere_id = ?').bind(matiere.id),

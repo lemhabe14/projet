@@ -11,7 +11,7 @@ Lien en ligne : https://boulangerie-erp.appartements-erp.workers.dev
 | Interface | HTML + CSS (`public/css/app.css`) + un peu de JavaScript, en français et en arabe |
 | Connexion | Session en base D1 (cookie HttpOnly), mots de passe hachés en PBKDF2-SHA256 |
 
-Une seule fenêtre avec des onglets en haut : **Caisse · Produits · Stock · Ventes · Achats · Dépenses**. Tous les comptes ont accès à tout (pas de rôles). Le détail est dans [docs/fonctionnalites.md](docs/fonctionnalites.md).
+Une seule fenêtre avec des onglets en haut : **Caisse · Produits · Stock · Ventes · Dépenses**. Tous les comptes ont accès à tout (pas de rôles). Le détail est dans [docs/fonctionnalites.md](docs/fonctionnalites.md).
 
 ## Installation (Windows, PowerShell, dans ce dossier)
 

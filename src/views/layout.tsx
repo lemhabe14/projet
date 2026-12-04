@@ -13,7 +13,6 @@ const ONGLETS: [string, string, string[]][] = [
     ['/produits', 'Produits', ['/produits', '/categories']],
     ['/stock', 'Stock', ['/stock']],
     ['/ventes', 'Ventes', ['/ventes']],
-    ['/achats', 'Achats', ['/achats', '/fournisseurs']],
     ['/depenses', 'Dépenses', ['/depenses']],
 ];
 
@@ -40,19 +39,18 @@ export function Langues({ c }: { c: Context<Env> }) {
 /**
  * Sur téléphone, les listes s'affichent ligne par ligne (une petite carte par ligne) :
  * chaque cellule reçoit le titre de sa colonne (data-label), affiché par le CSS (table.empilable).
- * Les lignes d'un achat et le ticket gardent leur forme.
+ * Le ticket garde sa forme.
  */
 const SCRIPT_TABLEAUX = `(function () {
     document.querySelectorAll('main table').forEach(function (table) {
-        if (table.closest('.ticket') || table.classList.contains('lignes-achat')) return;
+        if (table.closest('.ticket')) return;
         if (!table.tHead || !table.tHead.rows.length) {
             // Sans titres : seuls les tableaux larges (4 colonnes ou plus) passent ligne par ligne
             if (table.id !== 'panier-table' && table.rows.length && table.rows[0].cells.length > 3) table.classList.add('empilable', 'sans-titres');
             return;
         }
         var titres = Array.prototype.slice.call(table.tHead.rows[0].cells);
-        // Les tableaux de saisie gardent leurs colonnes : ils reçoivent seulement les titres
-        if (!table.classList.contains('saisie')) table.classList.add('empilable');
+        table.classList.add('empilable');
         var lignes = [];
         Array.prototype.forEach.call(table.tBodies, function (corps) { lignes = lignes.concat(Array.prototype.slice.call(corps.rows)); });
         if (table.tFoot) lignes = lignes.concat(Array.prototype.slice.call(table.tFoot.rows));
@@ -110,7 +108,7 @@ export function Layout({ c, titre, children, script }: Props) {
                                         </form>
                                     </div>
                                 </div>
-                                <nav class="onglets" aria-label={t('Menu')}>
+                                <nav class="onglets-app" aria-label={t('Menu')}>
                                     {ONGLETS.map(([adresse, libelle, prefixes]) => (
                                         <a href={adresse} class={actif(prefixes) ? 'actif' : undefined} aria-current={actif(prefixes) ? 'page' : undefined}>
                                             {t(libelle)}
